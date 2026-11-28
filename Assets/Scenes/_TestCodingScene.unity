@@ -7048,9 +7048,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1885381572}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a18e0195443b43e40998758c19d1280f, type: 3}
+  m_Script: {fileID: 11500000, guid: e6805878405636d488f3f3590f8b971f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerPositionTracker
+  m_EditorClassIdentifier: Assembly-CSharp::WorldTrackerRegistry
 --- !u!4 &1904397538 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -4720933031250920235, guid: 4475c921b2bcbe1429d19775616ba023, type: 3}

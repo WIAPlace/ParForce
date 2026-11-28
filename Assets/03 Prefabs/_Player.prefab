@@ -80,7 +80,7 @@ GameObject:
   - component: {fileID: 4727947373813138639}
   - component: {fileID: 8278006546538615990}
   - component: {fileID: 3518426238778645089}
-  - component: {fileID: 1700553052865504019}
+  - component: {fileID: 9114453063232830501}
   - component: {fileID: 2770189871851831573}
   m_Layer: 10
   m_Name: _Player
@@ -380,7 +380,7 @@ MonoBehaviour:
   pickupDistance: 3
   dropForwardDistance: 1.15
   dropVerticalOffset: 0.35
---- !u!114 &1700553052865504019
+--- !u!114 &9114453063232830501
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -389,10 +389,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 4199087127087472185}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cf37729b66bdda45a912c8e389b30ea, type: 3}
+  m_Script: {fileID: 11500000, guid: 8c16f0031098bb248b415963ac27a921, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerTrackerHook
+  m_EditorClassIdentifier: Assembly-CSharp::TrackableEntity
   ShowTopMostFoldoutHeaderGroup: 1
+  entityType: 0
 --- !u!143 &2770189871851831573
 CharacterController:
   m_ObjectHideFlags: 0

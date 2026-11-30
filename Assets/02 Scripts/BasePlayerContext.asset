@@ -17,7 +17,7 @@ MonoBehaviour:
   decel: 50
   jumpForce: 3
   gravForce: 9.81
-  drag: 1
+  drag: 0.3
   sprintMod: 2
   crouchMod: 0.5
   groundCheckLength: 0.3

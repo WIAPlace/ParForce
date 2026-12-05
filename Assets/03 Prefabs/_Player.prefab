@@ -347,6 +347,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6055a1ea15210104380af6076475fe17, type: 2}
   - {fileID: 11400000, guid: 4756ffa9412db44438cec0084aa05e58, type: 2}
   - {fileID: 11400000, guid: 95ac11ae9aaf3004f8bf6572652bb789, type: 2}
+  - {fileID: 11400000, guid: 6055a1ea15210104380af6076475fe17, type: 2}
   inventoryId:
     Part1: 841099469
     Part2: 1091411982

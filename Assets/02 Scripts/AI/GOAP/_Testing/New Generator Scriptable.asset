@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857b2a53377458ebec6c4b1179e3c5a, type: 3}
+  m_Name: New Generator Scriptable
+  m_EditorClassIdentifier: CrashKonijn.Goap.Runtime::CrashKonijn.Goap.Runtime.GeneratorScriptable
+  nameSpace: CrashKonijn.Goap.Wolf
+  scripts:
+    goals:
+    - <Name>k__BackingField: WanderGoal
+      fullName: CrashKonijn.Goap.Wolf.WanderGoal, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/Goals/WanderGoal.cs
+      <Id>k__BackingField: Wander-4a52b754-28d3-4680-86de-150fccb74267
+    actions:
+    - <Name>k__BackingField: WanderAction
+      fullName: CrashKonijn.Goap.Wolf.WanderAction, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/Actions/WanderAction.cs
+      <Id>k__BackingField: Wander-3f625934-0dc6-48f4-84a8-6632e7c5ee74
+    worldSensors: []
+    worldKeys:
+    - <Name>k__BackingField: Nothing
+      fullName: CrashKonijn.Goap.Wolf.Nothing, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/WorldKeys/Nothing.cs
+      <Id>k__BackingField: Nothing-af3b8958-d14b-4aa5-aa83-0840706e89e9
+    targetSensors: []
+    targetKeys:
+    - <Name>k__BackingField: WanderTarget
+      fullName: CrashKonijn.Goap.Wolf.WanderTarget, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/TargetKeys/WanderTarget.cs
+      <Id>k__BackingField: WanderTarget-dfb1fbdd-3b92-493e-bea2-595bef483645
+    multiSensors: []

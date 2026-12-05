@@ -7,6 +7,7 @@ public class BulkRenameAnimationsInFBX : EditorWindow
     private string textToRemove = "";
     private string prefix = "";
     private string suffix = "";
+    
 
     [MenuItem("Tools/Bulk Rename Animations (Remove Text)")]
     public static void ShowWindow()

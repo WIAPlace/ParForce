@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 875fbfa2d1734285b353878b31467c98, type: 3}
+  m_Name: CapabilityConfigTest
+  m_EditorClassIdentifier: CrashKonijn.Goap.Runtime::CrashKonijn.Goap.Runtime.CapabilityConfigScriptable
+  goals:
+  - goal:
+      <Name>k__BackingField: WanderGoal
+      <Id>k__BackingField: Wander-4a52b754-28d3-4680-86de-150fccb74267
+    baseCost: 1
+    conditions:
+    - worldKey:
+        <Name>k__BackingField: Nothing
+        <Id>k__BackingField: Nothing-af3b8958-d14b-4aa5-aa83-0840706e89e9
+      comparison: 0
+      amount: 0
+  actions: []
+  worldSensors: []
+  targetSensors: []
+  multiSensors: []
+  generatorScriptable: {fileID: 11400000, guid: b67cd4f8bb16d4246971870ae8c613ef, type: 2}
+  references:
+    version: 2
+    RefIds: []

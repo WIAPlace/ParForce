@@ -23,11 +23,35 @@ MonoBehaviour:
         <Id>k__BackingField: Nothing-af3b8958-d14b-4aa5-aa83-0840706e89e9
       comparison: 0
       amount: 0
-  actions: []
+  actions:
+  - action:
+      <Name>k__BackingField: WanderAction
+      <Id>k__BackingField: Wander-3f625934-0dc6-48f4-84a8-6632e7c5ee74
+    target:
+      <Name>k__BackingField: WanderTarget
+      <Id>k__BackingField: WanderTarget-dfb1fbdd-3b92-493e-bea2-595bef483645
+    properties:
+      rid: 1521705529642844254
+    baseCost: 1
+    stoppingDistance: 0.1
+    validateTarget: 1
+    requiresTarget: 1
+    validateConditions: 1
+    moveMode: 0
+    conditions:
+    - worldKey:
+        <Name>k__BackingField: Nothing
+        <Id>k__BackingField: Nothing-af3b8958-d14b-4aa5-aa83-0840706e89e9
+      comparison: 2
+      amount: 0
+    effects: []
   worldSensors: []
   targetSensors: []
   multiSensors: []
   generatorScriptable: {fileID: 11400000, guid: b67cd4f8bb16d4246971870ae8c613ef, type: 2}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1521705529642844254
+      type: {class: EmptyActionProperties, ns: CrashKonijn.Agent.Runtime, asm: CrashKonijn.Agent.Runtime}
+      data: 

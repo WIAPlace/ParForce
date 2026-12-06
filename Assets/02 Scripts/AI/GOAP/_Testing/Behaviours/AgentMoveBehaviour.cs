@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent),typeof(AgentBehaviour))]
-public class AgentMoveBehavior : MonoBehaviour // will probably be changed to a network behavior
+public class AgentMoveBehaviour : MonoBehaviour // will probably be changed to a network behavior
 {
     private NavMeshAgent navMeshAgent;
     private AgentBehaviour agentBehaviour;

@@ -4,7 +4,7 @@ using CrashKonijn.Goap.Runtime;
 using CrashKonijn.Goap.Wolf;
 using UnityEngine;
 
-public class KillPlayerCapabilityFactory : CapabilityFactoryBase
+public class KillPlayerCapabilityFactory : CapabilityFactoryBase, IInjectable
 {
     [SerializeField] GoapInjector injector;
 
@@ -25,5 +25,10 @@ public class KillPlayerCapabilityFactory : CapabilityFactoryBase
             .SetTarget<PlayerTarget>();
 
         return builder.Build(); // build
+    }
+
+    public void Inject(GoapInjector injector)
+    {
+        this.injector = injector; 
     }
 }

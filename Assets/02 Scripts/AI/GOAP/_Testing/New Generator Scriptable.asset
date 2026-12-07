@@ -21,6 +21,11 @@ MonoBehaviour:
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/Goals/WanderGoal.cs
       <Id>k__BackingField: Wander-4a52b754-28d3-4680-86de-150fccb74267
     actions:
+    - <Name>k__BackingField: MeleeAttackAction
+      fullName: CrashKonijn.Goap.Wolf.MeleeAttackAction, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/Actions/MeleeAttackAction.cs
+      <Id>k__BackingField: MeleeAttack-8507e1bb-7c49-45c5-85bc-cda69f9e0e96
     - <Name>k__BackingField: WanderAction
       fullName: CrashKonijn.Goap.Wolf.WanderAction, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
@@ -35,6 +40,11 @@ MonoBehaviour:
       <Id>k__BackingField: Nothing-af3b8958-d14b-4aa5-aa83-0840706e89e9
     targetSensors: []
     targetKeys:
+    - <Name>k__BackingField: PlayerTarget
+      fullName: CrashKonijn.Goap.Wolf.PlayerTarget, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/TargetKeys/PlayerTarget.cs
+      <Id>k__BackingField: 
     - <Name>k__BackingField: WanderTarget
       fullName: CrashKonijn.Goap.Wolf.WanderTarget, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null

@@ -2,6 +2,7 @@ using UnityEngine;
 using CrashKonijn.Goap.Runtime;
 using CrashKonijn.Agent.Core;
 using UnityEngine.AI;
+using CrashKonijn.Agent.Runtime;
 
 public class WanderTargetSensor : LocalTargetSensorBase
 {
@@ -28,7 +29,7 @@ public class WanderTargetSensor : LocalTargetSensorBase
 
         while (count < 5)
         {
-            Vector2 randomPos = Random.insideUnitCircle * 5;
+            Vector2 randomPos = Random.insideUnitCircle * 20;
             Vector3 position = agent.Transform.position + new Vector3(randomPos.x,0,randomPos.y);
             if(NavMesh.SamplePosition(position,out NavMeshHit hit, 1f, NavMesh.AllAreas))
             {

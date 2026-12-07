@@ -80,7 +80,7 @@ GameObject:
   - component: {fileID: 4727947373813138639}
   - component: {fileID: 8278006546538615990}
   - component: {fileID: 3518426238778645089}
-  - component: {fileID: 9114453063232830501}
+  - component: {fileID: 3191195428865948943}
   - component: {fileID: 2770189871851831573}
   m_Layer: 10
   m_Name: _Player
@@ -381,7 +381,7 @@ MonoBehaviour:
   pickupDistance: 3
   dropForwardDistance: 1.15
   dropVerticalOffset: 0.35
---- !u!114 &9114453063232830501
+--- !u!114 &3191195428865948943
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -390,11 +390,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 4199087127087472185}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c16f0031098bb248b415963ac27a921, type: 3}
+  m_Script: {fileID: 11500000, guid: 98a179e1e05405e49b278cc046f433ee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrackableEntity
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkThreatEntity
   ShowTopMostFoldoutHeaderGroup: 1
-  entityType: 0
+  teamId: 0
+  baseThreat: 10
+  currentThreat: 0
+  shape: 0
+  detectionRadius: 3.64
+  coneAngle: 0
+  eyeHeightOffset: 0
+  memoryDuration: 3
+  showSightlinesInEditor: 1
+  showThreatLabel: 1
+  labelHeightOffset: 1.1
+  labelFontSize: 20
 --- !u!143 &2770189871851831573
 CharacterController:
   m_ObjectHideFlags: 0

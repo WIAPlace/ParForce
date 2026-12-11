@@ -11,9 +11,6 @@ public class WolfBrain : NetworkBehaviour
     private GoapActionProvider provider;
     private GoapBehaviour goap;
     private NavMeshAgent navMeshAgent;
-    
-    [SerializeField,Tooltip("When a Client Spawns in it will disable these Behaviours")] 
-        private Behaviour[] networkDisableBehaviours;
 
     public override void OnNetworkSpawn()
     {
@@ -29,11 +26,7 @@ public class WolfBrain : NetworkBehaviour
             provider.enabled = false;
             navMeshAgent.enabled = false;
 
-            // Disable all of the behaviours so that they don't go off client side
-            foreach(Behaviour behaviour in networkDisableBehaviours)
-            {
-                behaviour.enabled = false;
-            }
+            
             return;
         }
 

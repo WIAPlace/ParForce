@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8676704081822380568}
   - component: {fileID: 8800065905116894507}
   - component: {fileID: 6095793515805378526}
+  - component: {fileID: 4590327570629398559}
   m_Layer: 0
   m_Name: GlobalThreatManager
   m_TagString: Untagged
@@ -45,14 +46,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1815111676
+  GlobalObjectIdHash: 3308521986
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -79,3 +80,15 @@ MonoBehaviour:
     m_Bits: 1
   allyMultiplier: 0.2
   enemyMultiplier: 0.15
+--- !u!114 &4590327570629398559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8733937769726008260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9b4213bdf242d44389475e2765733d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityRegistry

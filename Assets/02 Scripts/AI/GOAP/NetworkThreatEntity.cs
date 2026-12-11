@@ -16,9 +16,10 @@ public struct ThreatMemoryEntry
 
 public class NetworkThreatEntity : NetworkBehaviour
 {
+    [SerializeField] private NetworkEntity networkEntity;
     public int teamId;
-    public float baseThreat = 10f;
-    public float currentThreat;
+    public float baseThreat => networkEntity.Data.BaseThreat;
+    public float currentThreat => networkEntity.Data.CurrentThreat;
 
     [Header("Shape & Vision Settings")]
     public DetectionShape shape = DetectionShape.Sphere;
@@ -40,33 +41,33 @@ public class NetworkThreatEntity : NetworkBehaviour
 
     public Vector3 EyePosition => transform.position + Vector3.up * eyeHeightOffset;
 
-    public override void OnNetworkSpawn()
+    public void OnSpawn()
     {
-        if (IsServer)
-        {
-            currentThreat = baseThreat;
-            GlobalThreatManager.Instance?.Register(this);
-        }
+        SetCurrentThreat(baseThreat);
+        GlobalThreatManager.Instance?.Register(this);
     }
 
-    public override void OnNetworkDespawn()
+    public void OnDespawn()
     {
-        if (IsServer)
-        {
-            threatMemory.Clear();
-            GlobalThreatManager.Instance?.Unregister(this);
-        }
+        threatMemory.Clear();
+        GlobalThreatManager.Instance?.Unregister(this);
+    }
+
+    public void SetCurrentThreat(float threat) // Setter for current threat
+    {
+        networkEntity.Data.CurrentThreat = threat;
     }
 
 #if UNITY_EDITOR
     private void OnDrawGizmos()
     {
         if (!showThreatLabel) return;
+        if(!IsSpawned) return;
 
         Vector3 labelPos = transform.position + Vector3.up * labelHeightOffset;
 
         Color textColor = Color.white;
-        if (Application.isPlaying)
+        if (Application.isPlaying && IsSpawned)
         {
             if (currentThreat > baseThreat + 0.1f) textColor = Color.green;
             else if (currentThreat < baseThreat - 0.1f) textColor = new Color(1f, 0.4f, 0.4f);
@@ -78,8 +79,8 @@ public class NetworkThreatEntity : NetworkBehaviour
             fontSize = labelFontSize
         };
         style.normal.textColor = textColor;
-
-        float displayValue = Application.isPlaying ? currentThreat : baseThreat;
+        float displayValue = 0;
+        if(networkEntity != null) displayValue = Application.isPlaying ? networkEntity.Data.CurrentThreat : networkEntity.baseHealth;
         Handles.Label(labelPos, $"Team {teamId}\nThreat: {displayValue:F1}", style);
     }
 

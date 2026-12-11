@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 3580287771319960528}
   - component: {fileID: 8628251682381639182}
   - component: {fileID: 2090744725961305139}
+  - component: {fileID: 3625054469640543385}
+  - component: {fileID: 3091504063249619724}
   - component: {fileID: 6377032648802039351}
   - component: {fileID: 4315479490567232128}
   - component: {fileID: 5822175452862847450}
@@ -250,6 +252,40 @@ MonoBehaviour:
   <LoggerConfig>k__BackingField:
     <DebugMode>k__BackingField: 1
     <MaxLogSize>k__BackingField: 20
+--- !u!114 &3625054469640543385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa92daf943e2d2043bd847497eb8e45a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkClientDisable
+  ShowTopMostFoldoutHeaderGroup: 1
+  networkDisableBehaviours:
+  - {fileID: 2090744725961305139}
+  - {fileID: 8628251682381639182}
+  - {fileID: 5822175452862847450}
+--- !u!114 &3091504063249619724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde94943c3854c44da916ac12959865f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkEntity
+  ShowTopMostFoldoutHeaderGroup: 1
+  networkThreat: {fileID: 6377032648802039351}
+  baseHealth: 10
+  team: 1
+  baseThreat: 100
 --- !u!114 &6377032648802039351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263,11 +299,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkThreatEntity
   ShowTopMostFoldoutHeaderGroup: 1
+  networkEntity: {fileID: 3091504063249619724}
   teamId: 1
-  baseThreat: 10
-  currentThreat: 0
   shape: 0
-  detectionRadius: 5
+  detectionRadius: 8
   coneAngle: 0
   eyeHeightOffset: 1
   memoryDuration: 3
@@ -288,8 +323,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WolfBrain
   ShowTopMostFoldoutHeaderGroup: 1
-  networkDisableBehaviours:
-  - {fileID: 5822175452862847450}
 --- !u!114 &5822175452862847450
 MonoBehaviour:
   m_ObjectHideFlags: 0

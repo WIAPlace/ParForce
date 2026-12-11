@@ -108,6 +108,7 @@ public class GlobalThreatManager : NetworkBehaviour
             target.threatMemory.Remove(expiredKeysBuffer[i]);
         }
 
-        target.currentThreat = Mathf.Max(1f, target.baseThreat + totalModifier);
+        float currentThreat = Mathf.Max(1f, target.baseThreat + totalModifier);
+        target.SetCurrentThreat(currentThreat);
     }
 }

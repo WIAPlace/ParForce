@@ -15,6 +15,9 @@ namespace Game.AI.Perception
         public bool IsInitialized { get; private set; }
         public bool IsEnabled { get; private set; }
         public AIPerceptionConfig Configuration => configuration;
+        public float LastDetectionMilliseconds { get; private set; }
+        public float TotalDetectionMilliseconds { get; private set; }
+        public long DetectionCount { get; private set; }
 
         public float UpdateInterval =>
             configuration != null ? configuration.UpdateInterval : 0.25f;
@@ -35,7 +38,14 @@ namespace Game.AI.Perception
         public void PerformDetection()
         {
             if (!IsInitialized || !IsEnabled || !isActiveAndEnabled) return;
-            OnPerformDetection();
+            float start = Time.realtimeSinceStartup;
+            try { OnPerformDetection(); }
+            finally
+            {
+                LastDetectionMilliseconds = (Time.realtimeSinceStartup - start) * 1000f;
+                TotalDetectionMilliseconds += LastDetectionMilliseconds;
+                DetectionCount++;
+            }
         }
 
         public void SetSensorEnabled(bool enabled)

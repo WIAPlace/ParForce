@@ -6256,6 +6256,7 @@ GameObject:
   - component: {fileID: 1459835240}
   - component: {fileID: 1459835242}
   - component: {fileID: 1459835243}
+  - component: {fileID: 1459835244}
   m_Layer: 0
   m_Name: TestRunner
   m_TagString: Untagged
@@ -6270,7 +6271,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1459835239}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a49c28c4cdd699f4db6d0be8670360c7, type: 3}
   m_Name: 
@@ -6327,6 +6328,23 @@ MonoBehaviour:
   testWindDirection: {x: 1, y: 0, z: 0}
   testWindStrength: 0
   testRainIntensity: 0
+--- !u!114 &1459835244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459835239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0734e3a5c5eb4e0385e84358fd2f9c13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.Tests.AIPerceptionPerformanceTestRunner
+  scentProfile: {fileID: 11400000, guid: 470c03cecd7fa264ab9f88c6ad78a7ab, type: 2}
+  scentPointsToEmit: 1000
+  soundEventsToEmit: 100
+  testRadius: 35
+  distributePointsInVolume: 1
 --- !u!4 &1460520610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8334635867023883092, guid: 4475c921b2bcbe1429d19775616ba023, type: 3}
@@ -6775,6 +6793,7 @@ MonoBehaviour:
   debugEnabled: 1
   drawTrailPoints: 1
   drawWind: 1
+  spatialCellSize: 8
 --- !u!4 &1624417931 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4228575475540300602, guid: 4475c921b2bcbe1429d19775616ba023, type: 3}
@@ -7921,6 +7940,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7508717426929118803, guid: d083a1a0db22d7445ad75aa8edf04306, type: 3}
   m_PrefabInstance: {fileID: 1158725370}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2083106878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2083106880}
+  - component: {fileID: 2083106879}
+  m_Layer: 0
+  m_Name: PerceptionPerformanceMonitor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2083106879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2083106878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 486e16b138f640fda19491c9d478b4fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionPerformanceMonitor
+  monitoringEnabled: 1
+  logSnapshots: 0
+  sampleInterval: 2
+--- !u!4 &2083106880
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2083106878}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -31.16036, y: 0.67096, z: 60.53144}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2089583380
 GameObject:
   m_ObjectHideFlags: 0
@@ -8346,3 +8412,4 @@ SceneRoots:
   - {fileID: 1469983811}
   - {fileID: 1099899844}
   - {fileID: 1459835241}
+  - {fileID: 2083106880}

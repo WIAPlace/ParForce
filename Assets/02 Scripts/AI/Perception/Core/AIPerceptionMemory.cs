@@ -108,6 +108,7 @@ namespace Game.AI.Perception
 
             if (!recordsByKey.TryGetValue(key, out PerceptionMemoryRecord record))
             {
+                if (!EnforceCapacity(activeSettings.maximumRememberedTargets, observation.Confidence)) return;
                 record = new PerceptionMemoryRecord();
                 record.Initialize(key, observation);
                 recordsByKey.Add(key, record);
@@ -116,6 +117,29 @@ namespace Game.AI.Perception
 
             record.Apply(observation, suspicionGain);
             record.SetInitialAwareness(activeSettings);
+        }
+
+
+        private bool EnforceCapacity(int maximum, float incomingConfidence)
+        {
+            maximum = Mathf.Max(1, maximum);
+            if (records.Count < maximum) return true;
+            int weakestIndex = -1;
+            float weakestScore = float.MaxValue;
+            for (int i = 0; i < records.Count; i++)
+            {
+                PerceptionMemoryRecord candidate = records[i];
+                float score = candidate.Confidence * 0.45f + candidate.Suspicion * 0.35f +
+                    ((int)candidate.Awareness / 4f) * 0.2f - Mathf.Clamp01(candidate.Age / Mathf.Max(0.1f, GetSettings().memoryDuration)) * 0.15f;
+                if (score < weakestScore) { weakestScore = score; weakestIndex = i; }
+            }
+            if (weakestIndex < 0) return false;
+            PerceptionMemoryRecord weakest = records[weakestIndex];
+            float incomingScore = incomingConfidence * 0.8f;
+            if (incomingScore < weakestScore) return false;
+            recordsByKey.Remove(weakest.SourceKey);
+            records.RemoveAt(weakestIndex);
+            return true;
         }
 
         private void Update()

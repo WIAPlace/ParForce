@@ -11,6 +11,9 @@ namespace Game.AI.Perception
         [Min(0f)] public float currentDetectionGracePeriod = 0.65f;
         [Min(0f)] public float suspicionDecayPerSecond = 0.025f;
 
+        [Header("Capacity")]
+        [Min(1)] public int maximumRememberedTargets = 32;
+
         [Header("Awareness Thresholds")]
         [Range(0f, 1f)] public float suspiciousThreshold = 0.12f;
         [Range(0f, 1f)] public float investigatingThreshold = 0.3f;

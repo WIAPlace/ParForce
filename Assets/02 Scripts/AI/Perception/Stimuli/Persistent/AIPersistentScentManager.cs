@@ -21,8 +21,17 @@ namespace Game.AI.Perception
         [SerializeField] private bool debugEnabled = true;
         [SerializeField] private bool drawTrailPoints = true;
         [SerializeField] private bool drawWind = true;
+        [Header("Performance")]
+        [SerializeField, Min(1f)] private float spatialCellSize = 8f;
 
         private readonly List<AIScentTrailPoint> points = new List<AIScentTrailPoint>(256);
+        private readonly List<AIScentTrailPoint> queryCandidates = new List<AIScentTrailPoint>(128);
+        private ScentSpatialGrid spatialGrid;
+        private readonly Dictionary<long, List<AIScentTrailPoint>> pointsBySourceProfile = new Dictionary<long, List<AIScentTrailPoint>>();
+        public int LastQueryCandidateCount { get; private set; }
+        public int TotalQueryCandidateCount { get; private set; }
+        public float LastQueryMilliseconds { get; private set; }
+        public int SpatialCellCount => spatialGrid != null ? spatialGrid.CellCount : 0;
 
         public IReadOnlyList<AIScentTrailPoint> Points => points;
         public int ActivePointCount => points.Count;
@@ -40,6 +49,7 @@ namespace Game.AI.Perception
                 return;
             }
             Instance = this;
+            spatialGrid = new ScentSpatialGrid(spatialCellSize);
         }
 
         public void AddScentPoint(Transform source, AIScentProfile profile, Vector3 position,
@@ -56,19 +66,21 @@ namespace Game.AI.Perception
             if (wind.sqrMagnitude > 0f)
                 displacedPosition += wind * (windStrength * profile.windInfluence * 0.5f);
 
-            points.Add(new AIScentTrailPoint(sourceId, source, profile, displacedPosition,
-                intensity, profile.detectionRadius, Time.time, profile.trailLifetime));
+            var addedPoint = new AIScentTrailPoint(sourceId, source, profile, displacedPosition,
+                intensity, profile.detectionRadius, Time.time, profile.trailLifetime);
+            points.Add(addedPoint);
+            spatialGrid?.Add(addedPoint);
 
-            int maxPoints = Mathf.Max(1, profile.maxTrailPoints);
-            int profilePointCount = 0;
-            for (int i = points.Count - 1; i >= 0; i--)
+            long groupKey = GetSourceProfileKey(sourceId, profile);
+            if (!pointsBySourceProfile.TryGetValue(groupKey, out List<AIScentTrailPoint> sourcePoints))
             {
-                if (points[i].SourceId == sourceId && points[i].Profile == profile)
-                {
-                    profilePointCount++;
-                    if (profilePointCount > maxPoints) points.RemoveAt(i);
-                }
+                sourcePoints = new List<AIScentTrailPoint>(Mathf.Max(1, profile.maxTrailPoints));
+                pointsBySourceProfile.Add(groupKey, sourcePoints);
             }
+            sourcePoints.Add(addedPoint);
+            int maxPoints = Mathf.Max(1, profile.maxTrailPoints);
+            while (sourcePoints.Count > maxPoints)
+                RemovePoint(sourcePoints[0]);
         }
 
         public void Query(Vector3 position, float range, List<AIScentTrailPoint> results, string scentIdFilter = null,
@@ -77,9 +89,14 @@ namespace Game.AI.Perception
             if (results == null) return;
             results.Clear();
             float now = Time.time;
-            for (int i = 0; i < points.Count; i++)
+            if (spatialGrid == null) return;
+            float queryStart = Time.realtimeSinceStartup;
+            spatialGrid.Query(position, range, queryCandidates);
+            LastQueryCandidateCount = queryCandidates.Count;
+            TotalQueryCandidateCount += queryCandidates.Count;
+            for (int i = 0; i < queryCandidates.Count; i++)
             {
-                AIScentTrailPoint point = points[i];
+                AIScentTrailPoint point = queryCandidates[i];
                 if (point == null || point.Profile == null || point.ExpiresAt <= now) continue;
                 if (!string.IsNullOrEmpty(scentIdFilter) && point.Profile.scentId != scentIdFilter) continue;
                 if (maximumAge > 0f && point.Age(now) > maximumAge) continue;
@@ -88,9 +105,10 @@ namespace Game.AI.Perception
                 if ((point.Position - position).sqrMagnitude <= effectiveRange * effectiveRange)
                     results.Add(point);
             }
+            LastQueryMilliseconds = (Time.realtimeSinceStartup - queryStart) * 1000f;
         }
 
-        public void ClearAllScentPoints() => points.Clear();
+        public void ClearAllScentPoints() { points.Clear(); pointsBySourceProfile.Clear(); queryCandidates.Clear(); spatialGrid = new ScentSpatialGrid(spatialCellSize); }
 
         /// <summary>Samples the local scent field for one source, used to estimate trail gradient.</summary>
         public float SampleFieldStrength(Vector3 position, int sourceId, float maxRange,
@@ -99,9 +117,14 @@ namespace Game.AI.Perception
         {
             float total = 0f;
             float now = Time.time;
-            for (int i = 0; i < points.Count; i++)
+            if (spatialGrid == null) return 0f;
+            float queryStart = Time.realtimeSinceStartup;
+            spatialGrid.Query(position, maxRange, queryCandidates);
+            LastQueryCandidateCount = queryCandidates.Count;
+            TotalQueryCandidateCount += queryCandidates.Count;
+            for (int i = 0; i < queryCandidates.Count; i++)
             {
-                AIScentTrailPoint point = points[i];
+                AIScentTrailPoint point = queryCandidates[i];
                 if (point == null || point.Profile == null || point.SourceId != sourceId || point.ExpiresAt <= now)
                     continue;
                 if (maximumAge > 0f && point.Age(now) > maximumAge) continue;
@@ -119,6 +142,7 @@ namespace Game.AI.Perception
                 float freshnessWeight = Mathf.Lerp(1f, freshness, Mathf.Clamp01(freshnessPriority));
                 total += point.EvaluateStrength(now, rainIntensity) * freshnessWeight * distanceFalloff * windFactor;
             }
+            LastQueryMilliseconds = (Time.realtimeSinceStartup - queryStart) * 1000f;
             return Mathf.Clamp01(total);
         }
 
@@ -144,7 +168,10 @@ namespace Game.AI.Perception
         {
             for (int i = points.Count - 1; i >= 0; i--)
                 if (points[i] == null || points[i].ExpiresAt <= Time.time || points[i].Profile == null)
+                {
+                    if (points[i] != null) RemovePoint(points[i], false);
                     points.RemoveAt(i);
+                }
         }
 
 #if UNITY_EDITOR
@@ -171,10 +198,28 @@ namespace Game.AI.Perception
         }
 #endif
 
+        private static long GetSourceProfileKey(int sourceId, AIScentProfile profile)
+        {
+            unchecked { return ((long)sourceId << 32) ^ (uint)(profile != null ? profile.GetInstanceID() : 0); }
+        }
+
+        private void RemovePoint(AIScentTrailPoint point, bool removeFromMasterList = true)
+        {
+            if (point == null) return;
+            spatialGrid?.Remove(point);
+            if (removeFromMasterList) points.Remove(point);
+            long key = GetSourceProfileKey(point.SourceId, point.Profile);
+            if (pointsBySourceProfile.TryGetValue(key, out List<AIScentTrailPoint> group))
+            {
+                group.Remove(point);
+                if (group.Count == 0) pointsBySourceProfile.Remove(key);
+            }
+        }
+
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
-            points.Clear();
+            points.Clear(); queryCandidates.Clear(); pointsBySourceProfile.Clear(); spatialGrid = null;
         }
     }
 }

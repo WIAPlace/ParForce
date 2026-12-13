@@ -16,6 +16,6 @@ MonoBehaviour:
   intensity: 1
   detectionRadius: 18
   trailLifetime: 30
-  emissionInterval: 0.1
+  emissionInterval: 0.5
   maxTrailPoints: 64
   windInfluence: 0.35

@@ -29,6 +29,10 @@ namespace Game.AI.Perception
         private readonly PerceptionScheduler scheduler = new PerceptionScheduler();
 
         public int RegisteredSensorCount => scheduler.RegisteredSensorCount;
+        public int LastDueSensorCount => scheduler.LastDueTaskCount;
+        public int LastProcessedSensorCount => scheduler.LastProcessedTaskCount;
+        public float LastSchedulerMilliseconds => scheduler.LastFrameMilliseconds;
+        public long TotalSensorExecutions => scheduler.TotalProcessedTaskCount;
 
         private void Awake()
         {

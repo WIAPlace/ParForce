@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78fe236681bd2ef1bf35a1be93c691fa, type: 3}
+  m_Name: PerceptionMemorySettings
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.PerceptionMemorySettings
+  memoryDuration: 20
+  confidenceDecayPerSecond: 0.035
+  currentDetectionGracePeriod: 0.65
+  suspicionDecayPerSecond: 0.025
+  suspiciousThreshold: 0.12
+  investigatingThreshold: 0.3
+  alertedThreshold: 0.58
+  combatReadyThreshold: 0.86
+  suspicionGainMultiplier: 0.45
+  minimumSuspicionConfidence: 0.08
+  drawMemoryGizmos: 1
+  drawLastKnownPosition: 1
+  gizmoRadius: 0.2

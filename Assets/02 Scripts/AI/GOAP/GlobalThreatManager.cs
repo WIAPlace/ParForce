@@ -48,7 +48,7 @@ public class GlobalThreatManager : NetworkBehaviour
         for (int i = 0; i < entities.Count; i++)
         {
             NetworkThreatEntity other = entities[i];
-            if (other == target || !other.IsSpawned) continue;
+            if (other == target || !other.networkEntity.IsSpawned) continue;
 
             Vector3 otherEyePos = other.EyePosition;
             Vector3 toOther = otherEyePos - targetEyePos;
@@ -59,7 +59,7 @@ public class GlobalThreatManager : NetworkBehaviour
             if (target.shape == DetectionShape.Cone)
             {
                 Vector3 flatDir = new Vector3(toOther.x, 0f, toOther.z);
-                if (Vector3.Angle(target.transform.forward, flatDir) > target.coneAngle * 0.5f) continue;
+                if (Vector3.Angle(target.networkEntity.transform.forward, flatDir) > target.coneAngle * 0.5f) continue;
             }
 
             if (Physics.Linecast(targetEyePos, otherEyePos, obstacleLayer)) continue;
@@ -70,7 +70,7 @@ public class GlobalThreatManager : NetworkBehaviour
                 ? (other.baseThreat * allyMultiplier) * falloff
                 : -(other.baseThreat * enemyMultiplier) * falloff;
 
-            target.threatMemory[other.NetworkObjectId] = new ThreatMemoryEntry
+            target.threatMemory[other.networkEntity.NetworkObjectId] = new ThreatMemoryEntry
             {
                 modifierValue = modifier,
                 lastSeenTime = now,

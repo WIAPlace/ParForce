@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21590d691e984d22b8da909509d41c8b, type: 3}
+  m_Name: ScentProfile
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIScentProfile
+  scentId: Generic
+  intensity: 1
+  detectionRadius: 18
+  trailLifetime: 30
+  emissionInterval: 0.1
+  maxTrailPoints: 64
+  windInfluence: 0.35

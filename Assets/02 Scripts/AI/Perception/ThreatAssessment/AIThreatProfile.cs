@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.AI.Perception
 {
-    [CreateAssetMenu(fileName = "AIThreatProfile", menuName = "Game/AI/Threat Assessment/Threat Profile")]
+    [CreateAssetMenu(fileName = "AIThreatProfile", menuName = "AI/Threat Assessment/Threat Profile")]
     public sealed class AIThreatProfile : ScriptableObject
     {
         [Min(0f)] [SerializeField] private float baseThreat = 10f;

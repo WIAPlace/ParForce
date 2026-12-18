@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.SmellSensorConfig
   updateInterval: 0.25
   priority: 2
-  smellRange: 18
+  smellRange: 10
   sensitivity: 1
   minimumConfidence: 0.08
   gradientProbeDistance: 1.5

@@ -1,10 +1,11 @@
+using Unity.Netcode;
 using UnityEngine;
 
 namespace Game.AI.Perception
 {
     /// <summary>Leaves persistent scent samples at an interval, creating a trail as the object moves.</summary>
     [DisallowMultipleComponent]
-    public sealed class AIPersistentScentEmitter : MonoBehaviour
+    public sealed class AIPersistentScentEmitter : NetworkBehaviour
     {
         [SerializeField] private AIScentProfile profile;
         [SerializeField] private Transform emissionPoint;
@@ -20,13 +21,15 @@ namespace Game.AI.Perception
 
         public AIScentProfile Profile => profile;
 
-        private void Start()
+        public override void OnNetworkSpawn()
         {
+            if(!IsServer) return;
             if (emitOnStart) EmitScent();
         }
 
         private void Update()
         {
+            if(!IsServer) return;
             if (!emitWhileMoving || profile == null || Time.time < nextEmissionTime) return;
             Vector3 position = emissionPoint != null ? emissionPoint.position : transform.position;
             if (!hasEmitted || (position - lastEmissionPosition).sqrMagnitude >= minimumMovementDistance * minimumMovementDistance)

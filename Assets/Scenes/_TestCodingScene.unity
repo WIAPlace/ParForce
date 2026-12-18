@@ -3962,6 +3962,7 @@ GameObject:
   - component: {fileID: 1099899843}
   - component: {fileID: 1099899842}
   - component: {fileID: 1099899841}
+  - component: {fileID: 1099899848}
   - component: {fileID: 1099899840}
   - component: {fileID: 1099899846}
   - component: {fileID: 1099899839}
@@ -4002,6 +4003,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20bd7cea7ee16e743a87fdd7fcc11453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionController
+  ShowTopMostFoldoutHeaderGroup: 1
   initializeOnStart: 1
 --- !u!65 &1099899841
 BoxCollider:
@@ -4143,6 +4145,33 @@ MonoBehaviour:
   startEnabled: 1
   nosePoint: {fileID: 1099899844}
   debugEnabled: 1
+--- !u!114 &1099899848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1099899838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 3017800864
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!4 &1104542423 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2697216010776526045, guid: 4475c921b2bcbe1429d19775616ba023, type: 3}
@@ -6244,107 +6273,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1110790801}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1459835239
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1459835241}
-  - component: {fileID: 1459835240}
-  - component: {fileID: 1459835242}
-  - component: {fileID: 1459835243}
-  - component: {fileID: 1459835244}
-  m_Layer: 0
-  m_Name: TestRunner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1459835240
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1459835239}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a49c28c4cdd699f4db6d0be8670360c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.Tests.AISightSensorTestRunner
-  sensor: {fileID: 1099899839}
-  testTarget: {fileID: 1469983811}
-  expectedVisibleDistance: 5
-  expectedOutsideRangeDistance: 100
---- !u!4 &1459835241
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1459835239}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -39.88531, y: 0.67273, z: 25.66884}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1459835242
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1459835239}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5a1153841514bcdb681b286d9b686d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.Tests.AIHearingSensorTestRunner
-  emissionPoint: {fileID: 1469983811}
-  testIntensity: 1
-  testRadius: 20
---- !u!114 &1459835243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1459835239}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a53442701ba94997864d86fe6a6c7381, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.Tests.AISmellSensorTestRunner
-  testProfile: {fileID: 11400000, guid: 470c03cecd7fa264ab9f88c6ad78a7ab, type: 2}
-  emissionPoint: {fileID: 1469983811}
-  intensityMultiplier: 1
-  testWindDirection: {x: 1, y: 0, z: 0}
-  testWindStrength: 0
-  testRainIntensity: 0
---- !u!114 &1459835244
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1459835239}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0734e3a5c5eb4e0385e84358fd2f9c13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.Tests.AIPerceptionPerformanceTestRunner
-  scentProfile: {fileID: 11400000, guid: 470c03cecd7fa264ab9f88c6ad78a7ab, type: 2}
-  scentPointsToEmit: 1000
-  soundEventsToEmit: 100
-  testRadius: 35
-  distributePointsInVolume: 1
 --- !u!4 &1460520610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8334635867023883092, guid: 4475c921b2bcbe1429d19775616ba023, type: 3}
@@ -6377,6 +6305,7 @@ GameObject:
   - component: {fileID: 1469983810}
   - component: {fileID: 1469983809}
   - component: {fileID: 1469983808}
+  - component: {fileID: 1469983813}
   - component: {fileID: 1469983807}
   - component: {fileID: 1469983812}
   m_Layer: 10
@@ -6398,6 +6327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6eb2120d5186d194da40e6512ed9a04f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionTarget
+  ShowTopMostFoldoutHeaderGroup: 1
   targetId: 10
   aimPoint: {fileID: 1469983811}
 --- !u!65 &1469983808
@@ -6505,6 +6435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88f8e545bda7474a988589edc7d7e594, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPersistentScentEmitter
+  ShowTopMostFoldoutHeaderGroup: 1
   profile: {fileID: 11400000, guid: 470c03cecd7fa264ab9f88c6ad78a7ab, type: 2}
   emissionPoint: {fileID: 1469983811}
   emitOnStart: 1
@@ -6512,6 +6443,33 @@ MonoBehaviour:
   minimumMovementDistance: 0.35
   intensityMultiplier: 1
   debugEnabled: 1
+--- !u!114 &1469983813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1469983806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 132579053
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!4 &1482751315 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3417105247100143610, guid: 4475c921b2bcbe1429d19775616ba023, type: 3}
@@ -6720,9 +6678,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1618207319}
+  - component: {fileID: 1618207322}
   - component: {fileID: 1618207318}
   - component: {fileID: 1618207320}
   - component: {fileID: 1618207321}
+  - component: {fileID: 1618207323}
   m_Layer: 0
   m_Name: PerceptionManager
   m_TagString: Untagged
@@ -6742,6 +6702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1abb3703eed4bd9419ca8b5b94294366, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionManager
+  ShowTopMostFoldoutHeaderGroup: 1
   maxSensorTasksPerFrame: 16
   budgetMilliseconds: 1.5
   staggerInitialExecution: 1
@@ -6794,6 +6755,49 @@ MonoBehaviour:
   drawTrailPoints: 1
   drawWind: 1
   spatialCellSize: 8
+--- !u!114 &1618207322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618207317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1642336330
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &1618207323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618207317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa92daf943e2d2043bd847497eb8e45a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkClientDisable
+  ShowTopMostFoldoutHeaderGroup: 1
+  networkDisableBehaviours:
+  - {fileID: 1618207320}
+  - {fileID: 1618207321}
 --- !u!4 &1624417931 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4228575475540300602, guid: 4475c921b2bcbe1429d19775616ba023, type: 3}
@@ -8178,6 +8182,75 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7168944828836017273, guid: d083a1a0db22d7445ad75aa8edf04306, type: 3}
   m_PrefabInstance: {fileID: 1158725370}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2141038884
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -19.63721
+      objectReference: {fileID: 0}
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 46.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2641757081560535109, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2641757081560535109, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1622270119
+      objectReference: {fileID: 0}
+    - target: {fileID: 2641757081560535109, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3793777667
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303397302740022548, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_Name
+      value: TestAgent_1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 298c7783687139846b17d8289c72502a, type: 3}
 --- !u!1001 &460223100113690836
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8305,6 +8378,10 @@ PrefabInstance:
       value: 3291050213
       objectReference: {fileID: 0}
     - target: {fileID: 2641757081560535109, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_InScenePlacedDisabledByDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2641757081560535109, guid: 298c7783687139846b17d8289c72502a, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 3793777667
       objectReference: {fileID: 0}
@@ -8411,5 +8488,5 @@ SceneRoots:
   - {fileID: 1618207319}
   - {fileID: 1469983811}
   - {fileID: 1099899844}
-  - {fileID: 1459835241}
   - {fileID: 2083106880}
+  - {fileID: 2141038884}

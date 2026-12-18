@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.AI.Perception
 {
-    [CreateAssetMenu(menuName = "Game/AI/Perception/Memory Settings", fileName = "PerceptionMemorySettings")]
+    [CreateAssetMenu(menuName = "AI/Perception/Memory Settings", fileName = "PerceptionMemorySettings")]
     public sealed class PerceptionMemorySettings : ScriptableObject
     {
         [Header("Memory Lifetime")]

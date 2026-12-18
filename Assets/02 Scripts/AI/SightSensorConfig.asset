@@ -21,8 +21,8 @@ MonoBehaviour:
   peripheralFieldOfView: 150
   peripheralSensitivity: 0.45
   minimumConfidence: 0.05
-  distanceFalloffStart: 0
-  distanceFalloffEnd: 20
+  distanceFalloffStart: 10
+  distanceFalloffEnd: 30
   distanceFalloff:
     serializedVersion: 2
     m_Curve:

@@ -1,11 +1,12 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 namespace Game.AI.Perception
 {
     /// <summary>Owns polling sensors and event-driven stimulus receivers on one AI GameObject.</summary>
     [DisallowMultipleComponent]
-    public sealed class AIPerceptionController : MonoBehaviour
+    public sealed class AIPerceptionController : NetworkBehaviour
     {
         [SerializeField] private bool initializeOnStart = true;
 
@@ -19,14 +20,16 @@ namespace Game.AI.Perception
         public IReadOnlyList<IAIPerceptionStimulusReceiver> StimulusReceivers => stimulusReceivers;
         public bool IsInitialized { get; private set; }
 
-        private void Start()
+        public override void OnNetworkSpawn()
         {
+            if(!IsServer) return;
             hasStarted = true;
             if (initializeOnStart) Initialize();
         }
 
         private void OnEnable()
         {
+            if(!IsServer) return;
             if (hasStarted && initializeOnStart) Initialize();
         }
 
@@ -120,11 +123,13 @@ namespace Game.AI.Perception
 
         private void OnDisable()
         {
+            if(!IsServer) return;
             if (IsInitialized) Shutdown();
         }
 
-        private void OnDestroy()
+        public override void OnNetworkDespawn()
         {
+            if(!IsServer) return;
             if (IsInitialized) Shutdown();
         }
     }

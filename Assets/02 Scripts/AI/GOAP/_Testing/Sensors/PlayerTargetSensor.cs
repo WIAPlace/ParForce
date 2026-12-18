@@ -21,14 +21,6 @@ public class PlayerTargetSensor : LocalTargetSensorBase, IInjectable
     {
         var data = references.GetCachedComponent<NetworkEntity>();
         return data?.CurrentTarget != null ? new TransformTarget(data.CurrentTarget) : null;
-        /*
-        if(Physics.OverlapSphereNonAlloc(agent.Transform.position,attackConfig.SensorRadius, colliders, attackConfig.AttackableLayerMask) > 0)
-        {
-            return new TransformTarget(colliders[0].transform);
-        }
-
-        return null;
-        */
     }
 
     public void Inject(GoapInjector injector)

@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
+using Unity.Netcode;
 
 namespace Game.AI.Perception
 {
@@ -7,7 +9,7 @@ namespace Game.AI.Perception
     /// Add one instance to the server/host scene.
     /// </summary>
     [DefaultExecutionOrder(-100)]
-    public sealed class AIPerceptionManager : MonoBehaviour
+    public sealed class AIPerceptionManager : NetworkBehaviour
     {
         public static AIPerceptionManager Instance { get; private set; }
 
@@ -34,6 +36,8 @@ namespace Game.AI.Perception
         public float LastSchedulerMilliseconds => scheduler.LastFrameMilliseconds;
         public long TotalSensorExecutions => scheduler.TotalProcessedTaskCount;
 
+        private readonly Dictionary<int, AIPerceptionTarget> targets = new Dictionary<int, AIPerceptionTarget>();
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -51,6 +55,7 @@ namespace Game.AI.Perception
 
         private void Update()
         {
+            if(!IsServer)return;
             scheduler.ProcessFrame(
                 Time.realtimeSinceStartupAsDouble,
                 maxSensorTasksPerFrame,
@@ -88,12 +93,50 @@ namespace Game.AI.Perception
             }
         }
 
-        private void OnDestroy()
+        public override void OnNetworkDespawn()
         {
+            if(!IsServer)return;
             if (Instance == this)
                 Instance = null;
 
             scheduler.Clear();
+            ClearAllTargets();
+        }
+    
+        public void RegisterTarget(GameObject objectKey, AIPerceptionTarget newTarget)
+        {
+            int key = objectKey.GetInstanceID();
+            if (!targets.ContainsKey(key))
+            {
+                targets.Add(key,newTarget);
+            }
+            else
+            {
+                targets[key]=newTarget;
+            }
+        }
+        public void UnregisterTarget(GameObject objectKey)
+        {
+            int key = objectKey.GetInstanceID();
+            targets.Remove(key);
+        }
+
+        private void ClearAllTargets()
+        {
+            targets.Clear();
+        }
+
+        public AIPerceptionTarget GetTarget(GameObject keyObject)
+        {
+            int key = keyObject.GetInstanceID();
+
+            if(!targets.TryGetValue(key, out AIPerceptionTarget result))
+            {
+                // Only runs once per unique GameObject
+                result = keyObject.GetComponentInParent<AIPerceptionTarget>();
+                targets[key] = result; // Caches nulls too, avoiding repeated failed searches!
+            }
+            return result;
         }
     }
 }

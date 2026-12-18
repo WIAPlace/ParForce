@@ -15,12 +15,19 @@ GameObject:
   - component: {fileID: 4592136894830172144}
   - component: {fileID: 6925010114858418241}
   - component: {fileID: 3580287771319960528}
+  - component: {fileID: 3688552713257830603}
   - component: {fileID: 8628251682381639182}
   - component: {fileID: 2090744725961305139}
   - component: {fileID: 3625054469640543385}
   - component: {fileID: 3091504063249619724}
+  - component: {fileID: 2005020932104839508}
+  - component: {fileID: 7830865170680601526}
+  - component: {fileID: 8200271623319843326}
+  - component: {fileID: 7549415797467297412}
+  - component: {fileID: 6346435165251234099}
   - component: {fileID: 4315479490567232128}
   - component: {fileID: 5822175452862847450}
+  - component: {fileID: 715253275703709756}
   m_Layer: 0
   m_Name: TestAgent
   m_TagString: Untagged
@@ -55,7 +62,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3793777667
+  GlobalObjectIdHash: 1622270119
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -216,6 +223,21 @@ NavMeshAgent:
   m_BaseOffset: 0.5
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &3688552713257830603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea773e79cf61aefa7434ebb18dc81958, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionMemory
+  settings: {fileID: 11400000, guid: 9cc413481e7fb3e42b4597159c6a94d3, type: 2}
+  debugEnabled: 1
+  drawLastKnownPositions: 1
 --- !u!114 &8628251682381639182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268,6 +290,13 @@ MonoBehaviour:
   - {fileID: 2090744725961305139}
   - {fileID: 8628251682381639182}
   - {fileID: 5822175452862847450}
+  - {fileID: 2005020932104839508}
+  - {fileID: 3688552713257830603}
+  - {fileID: 7830865170680601526}
+  - {fileID: 8200271623319843326}
+  - {fileID: 7549415797467297412}
+  - {fileID: 6346435165251234099}
+  - {fileID: 715253275703709756}
 --- !u!114 &3091504063249619724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,6 +322,84 @@ MonoBehaviour:
   showThreatLabel: 1
   labelHeightOffset: 1
   labelFontSize: 30
+  CurrentTarget: {fileID: 0}
+--- !u!114 &2005020932104839508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20bd7cea7ee16e743a87fdd7fcc11453, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionController
+  ShowTopMostFoldoutHeaderGroup: 1
+  initializeOnStart: 1
+--- !u!114 &7830865170680601526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ede5852a18b471544b0f91d340ec17c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AISightSensor
+  configuration: {fileID: 11400000, guid: 5ee946647e092b84ea2ced1ddd2c4c9d, type: 2}
+  startEnabled: 1
+  eyePoint: {fileID: 797381268760407020}
+  debugEnabled: 1
+--- !u!114 &8200271623319843326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9baa3b5c2b7949eebfcf9eb09e8f862e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AISmellSensor
+  configuration: {fileID: 11400000, guid: d15778d1013d0a648ae7939140ad581c, type: 2}
+  startEnabled: 1
+  nosePoint: {fileID: 797381268760407020}
+  debugEnabled: 1
+--- !u!114 &7549415797467297412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a63a7553acc44609a361ad2153332dfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIHearingSensor
+  configuration: {fileID: 11400000, guid: 77973883c94114e4f9f326a920d8a57b, type: 2}
+  earPoint: {fileID: 797381268760407020}
+  startEnabled: 1
+  debugEnabled: 1
+--- !u!114 &6346435165251234099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb2120d5186d194da40e6512ed9a04f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionTarget
+  ShowTopMostFoldoutHeaderGroup: 1
+  targetId: 
+  aimPoint: {fileID: 797381268760407020}
 --- !u!114 &4315479490567232128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319,3 +426,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AgentMoveBehavior
   minMoveDistance: 0.5
+--- !u!114 &715253275703709756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88f8e545bda7474a988589edc7d7e594, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPersistentScentEmitter
+  ShowTopMostFoldoutHeaderGroup: 1
+  profile: {fileID: 11400000, guid: 470c03cecd7fa264ab9f88c6ad78a7ab, type: 2}
+  emissionPoint: {fileID: 797381268760407020}
+  emitOnStart: 1
+  emitWhileMoving: 1
+  minimumMovementDistance: 0.35
+  intensityMultiplier: 1
+  debugEnabled: 1

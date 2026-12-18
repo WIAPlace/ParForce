@@ -82,6 +82,9 @@ GameObject:
   - component: {fileID: 3518426238778645089}
   - component: {fileID: -7854490606547904382}
   - component: {fileID: 2770189871851831573}
+  - component: {fileID: 472689126720897959}
+  - component: {fileID: 5481232154335304263}
+  - component: {fileID: 6291942668203524710}
   m_Layer: 10
   m_Name: _Player
   m_TagString: Untagged
@@ -406,6 +409,7 @@ MonoBehaviour:
   showThreatLabel: 1
   labelHeightOffset: 2
   labelFontSize: 30
+  CurrentTarget: {fileID: 0}
 --- !u!143 &2770189871851831573
 CharacterController:
   m_ObjectHideFlags: 0
@@ -431,6 +435,55 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &472689126720897959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4199087127087472185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb2120d5186d194da40e6512ed9a04f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionTarget
+  ShowTopMostFoldoutHeaderGroup: 1
+  targetId: 
+  aimPoint: {fileID: 1517028070964653997}
+--- !u!114 &5481232154335304263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4199087127087472185}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e8e9f1eb0324ce5a73b274a5d4bb19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIStimulusEmitter
+  profile: {fileID: 0}
+  emissionPoint: {fileID: 1517028070964653997}
+--- !u!114 &6291942668203524710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4199087127087472185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88f8e545bda7474a988589edc7d7e594, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPersistentScentEmitter
+  ShowTopMostFoldoutHeaderGroup: 1
+  profile: {fileID: 11400000, guid: 470c03cecd7fa264ab9f88c6ad78a7ab, type: 2}
+  emissionPoint: {fileID: 1517028070964653997}
+  emitOnStart: 1
+  emitWhileMoving: 1
+  minimumMovementDistance: 0.35
+  intensityMultiplier: 1
+  debugEnabled: 1
 --- !u!1 &7918417410210819000
 GameObject:
   m_ObjectHideFlags: 0

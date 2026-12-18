@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.AI.Perception
 {
-    [CreateAssetMenu(menuName = "AI/Perception/Hearing Sensor Config", fileName = "HearingSensorConfig")]
+    [CreateAssetMenu(menuName = "AI/Perception/Sensors/Hearing Sensor Config", fileName = "HearingSensorConfig")]
     public sealed class HearingSensorConfig : AIPerceptionConfig
     {
         [Header("Hearing")]

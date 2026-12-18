@@ -8,7 +8,7 @@ namespace Game.AI.Perception
         Strongest
     }
 
-    [CreateAssetMenu(menuName = "Game/AI/Perception/Sensors/Smell Sensor Config", fileName = "SmellSensorConfig")]
+    [CreateAssetMenu(menuName = "AI/Perception/Sensors/Smell Sensor Config", fileName = "SmellSensorConfig")]
     public sealed class SmellSensorConfig : AIPerceptionConfig
     {
         [Header("Detection")]

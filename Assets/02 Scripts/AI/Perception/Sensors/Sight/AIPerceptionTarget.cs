@@ -1,10 +1,13 @@
+using Unity.Netcode;
+using Unity.Services.Matchmaker.Models;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Game.AI.Perception
 {
     /// <summary>Marker component for objects that can be detected by perception sensors.</summary>
     [DisallowMultipleComponent]
-    public sealed class AIPerceptionTarget : MonoBehaviour
+    public sealed class AIPerceptionTarget : NetworkBehaviour
     {
         [SerializeField] private string targetId;
         [SerializeField] private Transform aimPoint;
@@ -15,6 +18,17 @@ namespace Game.AI.Perception
         private void OnValidate()
         {
             if (aimPoint == null) aimPoint = transform;
+        }
+
+        public override void OnNetworkSpawn()
+        {
+            if(!IsServer) return;
+            AIPerceptionManager.Instance.RegisterTarget(this.gameObject,this);
+        }
+        public override void OnNetworkDespawn()
+        {
+            if(!IsServer) return;
+            AIPerceptionManager.Instance.UnregisterTarget(this.gameObject);
         }
     }
 }

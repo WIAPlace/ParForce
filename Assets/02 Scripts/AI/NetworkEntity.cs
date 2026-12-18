@@ -14,28 +14,7 @@ public class NetworkEntity : NetworkBehaviour
     public int baseHealth;
     public Team team;
     public int currentHealth => Data.Health;
-    public float baseThreat;
-    
-    [Header("Sight Settings")]
-    public float sightRadius = 15f;
-    [Range(0f, 360f)] public float fieldOfView = 120f;
-
-    [Header("Close-Range / Peripheral Detection")]
-    [Tooltip("Radius around the AI where targets are detected 360 degrees (ignores FOV cone).")]
-    public float proximityRadius = 2.5f;
-    [Tooltip("If true, walls still block close-range detection.")]
-    public bool proximityRequiresLineOfSight = true;
-
-    [Header("Layers")]
-    public LayerMask targetLayer;
-    public LayerMask obstacleLayer;
-
-    [Header("Priority")]
-    [SerializeField] private SensorPriority currentPriority = SensorPriority.Low;
-    [Tooltip("Automatically switch to High Priority when a target is spotted.")]
-    [SerializeField] private bool autoPromoteOnSight = true;
-    public SensorPriority Priority => currentPriority;
-    
+    public float baseThreat; 
 
     [Header("Threat Entity")]
     [Header("Shape & Vision Settings")]
@@ -49,9 +28,6 @@ public class NetworkEntity : NetworkBehaviour
     public float memoryDuration = 3f;
 
     public Dictionary<ulong, ThreatMemoryEntry> threatMemory => networkThreat.threatMemory;
-
-    private float _cosHalfFov;
-    private float _proximityRadiusSqr;
 
     [Header("Editor Debugging")]
     public bool showSightlinesInEditor = true;
@@ -67,8 +43,6 @@ public class NetworkEntity : NetworkBehaviour
     {
         if (IsServer)
         {
-            RecalculateThresholds();
-
             Data = new EntityData(transform,team,baseHealth,baseThreat,this);
             EntityRegistry.Instance.RegisterEntity(gameObject, Data);
             networkThreat = new NetworkThreatEntity((int)team,this);
@@ -85,80 +59,6 @@ public class NetworkEntity : NetworkBehaviour
         }
     }
 
-    private void RecalculateThresholds()
-    {
-        _cosHalfFov = Mathf.Cos(fieldOfView * 0.5f * Mathf.Deg2Rad);
-        _proximityRadiusSqr = proximityRadius * proximityRadius;
-    }
-
-    // Manualy Change priority
-    public void ChangePriority(SensorPriority newPriority)
-    {
-        if (currentPriority == newPriority) return;
-
-        if (EntityRegistry.Instance != null && isActiveAndEnabled)
-        {
-            EntityRegistry.Instance.SetPriority(Data, currentPriority, newPriority);
-        }
-
-        currentPriority = newPriority;
-    }
-
-
-    public void EvaluateSight(Collider[] sharedBuffer)
-    {
-        
-        int hitCount = Physics.OverlapSphereNonAlloc(EyePosition, sightRadius, sharedBuffer, targetLayer);
-
-        Transform bestTarget = null;
-        float closestDistSqr = float.MaxValue;
-
-        for (int i = 0; i < hitCount; i++)
-        {
-            Collider col = sharedBuffer[i];
-            if (col.transform == transform) continue;
-
-            Vector3 targetCenter = col.bounds.center;
-            Vector3 dirToTarget = targetCenter -EyePosition;
-            float distSqr = dirToTarget.sqrMagnitude;
-
-            if (distSqr >= closestDistSqr) continue;
-
-            float dist = Mathf.Sqrt(distSqr);
-            Vector3 dirNormalized = dirToTarget / dist;
-
-            bool isWithinProximity = distSqr <= _proximityRadiusSqr;
-
-            if (isWithinProximity)
-            {
-                // Close-range: Skip the FOV cone, only check walls if enabled
-                if (proximityRequiresLineOfSight && 
-                    Physics.Raycast(EyePosition, dirNormalized, dist, obstacleLayer, QueryTriggerInteraction.Ignore))
-                {
-                    continue;
-                }
-            }
-            else
-            {
-                // Standard Sight: Must be inside FOV cone AND have clear Line of Sight
-                if (Vector3.Dot(transform.forward, dirNormalized) < _cosHalfFov)
-                    continue;
-
-                if (Physics.Raycast(EyePosition, dirNormalized, dist, obstacleLayer, QueryTriggerInteraction.Ignore))
-                    continue;
-            }
-
-            closestDistSqr = distSqr;
-            bestTarget = col.transform;
-        }
-
-        CurrentTarget = bestTarget;
-
-        if (autoPromoteOnSight)
-        {
-            ChangePriority(CurrentTarget != null ? SensorPriority.High : SensorPriority.Low);
-        }
-    }
 
 #if UNITY_EDITOR
     private void OnDrawGizmos()

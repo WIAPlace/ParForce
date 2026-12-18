@@ -87,7 +87,7 @@ namespace Game.AI.Perception
                 if (candidateCollider == null)
                     continue;
 
-                AIPerceptionTarget target = candidateCollider.GetComponentInParent<AIPerceptionTarget>();
+                AIPerceptionTarget target = AIPerceptionManager.Instance.GetTarget(candidateCollider.gameObject);
                 if (target == null ||
                     target.transform == Owner.transform ||
                     !_reportedThisPass.Add(target.GetInstanceID()))

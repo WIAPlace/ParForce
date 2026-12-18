@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.AI.Perception
 {
-    [CreateAssetMenu(menuName = "AI/Perception/Sight Sensor Config", fileName = "SightSensorConfig")]
+    [CreateAssetMenu(menuName = "AI/Perception/Sensors/Sight Sensor Config", fileName = "SightSensorConfig")]
     public sealed class SightSensorConfig : AIPerceptionConfig
     {
         [Header("Primary Vision")]

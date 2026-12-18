@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.AI.Perception
 {
-    [CreateAssetMenu(menuName = "Game/AI/Perception/Scent Profile", fileName = "ScentProfile")]
+    [CreateAssetMenu(menuName = "AI/Perception/Scent Profile", fileName = "ScentProfile")]
     public sealed class AIScentProfile : ScriptableObject
     {
         [Tooltip("Stable gameplay category, e.g. Player, Creature, Blood, Chemical.")]

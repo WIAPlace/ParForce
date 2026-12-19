@@ -21,7 +21,7 @@ namespace Game.AI.Perception.Tests
 
             Vector3 position = emissionPoint != null ? emissionPoint.position : transform.position;
             int notified = manager.Emit(new AIStimulusRequest(
-                AIStimulusType.Sound, transform, position, testIntensity, testRadius));
+                AIStimulusType.Sound, transform, position, testIntensity, testRadius,0));
 
             Debug.Log($"[Hearing Test] Emitted test sound. Receivers notified: {notified}.", this);
         }

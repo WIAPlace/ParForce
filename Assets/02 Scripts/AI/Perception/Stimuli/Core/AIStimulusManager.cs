@@ -66,7 +66,7 @@ namespace Game.AI.Perception
             if (!isActiveAndEnabled || grid == null || request.Radius <= 0f || request.Intensity <= 0f) return 0;
             float dispatchStart = Time.realtimeSinceStartup;
             RefreshReceiverIndexForCurrentFrame();
-            var stimulus = new AIStimulus(request.Type, request.Source != null ? request.Source.GetInstanceID() : request.SourceId, request.Source, request.Position, request.Intensity, request.Radius, Time.time);
+            var stimulus = new AIStimulus(request.Type, request.Source != null ? request.Source.GetInstanceID() : request.SourceId, request.Source, request.Position, request.Intensity, request.Radius, Time.time, request.Faction);
             grid.Query(stimulus.Position, stimulus.Radius, nearby);
             LastCandidateCount = nearby.Count; TotalReceiverCandidates += nearby.Count; LastDispatchReceiverCount = 0; TotalStimuliEmitted++;
             float radiusSquared = stimulus.Radius * stimulus.Radius;
@@ -81,7 +81,7 @@ namespace Game.AI.Perception
             if (logEmissions) Debug.Log($"[AI Stimulus] {stimulus.Type} at {stimulus.Position}; candidates {LastCandidateCount}; notified {LastDispatchReceiverCount}; {LastDispatchMilliseconds:F3}ms.", this);
             return LastDispatchReceiverCount;
         }
-        public int EmitSound(Transform source, Vector3 position, float intensity, float radius) => Emit(new AIStimulusRequest(AIStimulusType.Sound, source, position, intensity, radius));
+        public int EmitSound(Transform source, Vector3 position, float intensity, float radius, int faction) => Emit(new AIStimulusRequest(AIStimulusType.Sound, source, position, intensity, radius, faction));
         private static bool IsAlive(IAIPerceptionStimulusReceiver receiver)
         {
             if (ReferenceEquals(receiver, null)) return false;

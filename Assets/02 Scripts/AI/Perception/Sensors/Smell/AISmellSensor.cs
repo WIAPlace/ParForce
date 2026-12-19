@@ -125,7 +125,9 @@ namespace Game.AI.Perception
                 strongestPoint.Position,
                 strongestConfidence,
                 Time.time,
-                true);
+                true,
+                strongestPoint.Faction);
+                
             ObservationProduced?.Invoke(observation);
             DrawDebug(origin, strongestPoint.Position, true);
         }

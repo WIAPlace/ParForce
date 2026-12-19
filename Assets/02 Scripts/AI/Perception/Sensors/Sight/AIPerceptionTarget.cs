@@ -9,7 +9,7 @@ namespace Game.AI.Perception
     [DisallowMultipleComponent]
     public sealed class AIPerceptionTarget : NetworkBehaviour
     {
-        [SerializeField] private string targetId;
+        private string targetId;
         [SerializeField] private Transform aimPoint;
 
         public string TargetId => string.IsNullOrWhiteSpace(targetId) ? gameObject.GetInstanceID().ToString() : targetId;

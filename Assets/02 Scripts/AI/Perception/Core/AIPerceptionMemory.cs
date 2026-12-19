@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Game.AI.Perception
@@ -84,12 +85,13 @@ namespace Game.AI.Perception
 
         private void HandleObservation(PerceptionObservation observation)
         {
-            if (!initialized || !isActiveAndEnabled || observation.Confidence <= 0f)
+            if (!initialized || !isActiveAndEnabled || observation.Confidence <= 0f || observation.Source.gameObject == gameObject)
                 return;
 
             if (observation.Source != null)
             {
-                AIPerceptionTarget perceptionTarget = observation.Source.GetComponentInParent<AIPerceptionTarget>();
+                //AIPerceptionTarget perceptionTarget = observation.Source.GetComponentInParent<AIPerceptionTarget>();
+                AIPerceptionTarget perceptionTarget = AIPerceptionManager.Instance.GetTarget(observation.Source.gameObject);
                 if (perceptionTarget != null)
                 {
                     // Normalize child emitters/colliders to the target root so sight and hearing correlate.

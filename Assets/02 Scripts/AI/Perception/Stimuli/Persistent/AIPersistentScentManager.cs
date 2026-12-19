@@ -52,7 +52,7 @@ namespace Game.AI.Perception
             spatialGrid = new ScentSpatialGrid(spatialCellSize);
         }
 
-        public void AddScentPoint(Transform source, AIScentProfile profile, Vector3 position,
+        public void AddScentPoint(Transform source, AIScentProfile profile, Vector3 position, int faction,
             float intensityMultiplier = 1f)
         {
             if (!isActiveAndEnabled || profile == null || profile.intensity <= 0f) return;
@@ -67,7 +67,7 @@ namespace Game.AI.Perception
                 displacedPosition += wind * (windStrength * profile.windInfluence * 0.5f);
 
             var addedPoint = new AIScentTrailPoint(sourceId, source, profile, displacedPosition,
-                intensity, profile.detectionRadius, Time.time, profile.trailLifetime);
+                intensity, profile.detectionRadius, Time.time, profile.trailLifetime,faction);
             points.Add(addedPoint);
             spatialGrid?.Add(addedPoint);
 

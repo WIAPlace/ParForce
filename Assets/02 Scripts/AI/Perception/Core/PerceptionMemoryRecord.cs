@@ -10,6 +10,7 @@ namespace Game.AI.Perception
     {
         [SerializeField] private int sourceKey;
         [SerializeField] private string displayName;
+        [SerializeField] private int faction; // Show the General Identity of the sourse
         [SerializeField] private Transform source;
         [SerializeField] private Vector3 lastKnownPosition;
         [SerializeField] private float lastDetectedTime;
@@ -24,6 +25,7 @@ namespace Game.AI.Perception
 
         public int SourceKey => sourceKey;
         public string DisplayName => source != null ? source.name : displayName;
+        public int Faction => faction;
         public Transform Source => source;
         public Vector3 LastKnownPosition => lastKnownPosition;
         public float LastDetectedTime => lastDetectedTime;
@@ -60,6 +62,7 @@ namespace Game.AI.Perception
             sensorLastObserved[observation.Type] = observation.Timestamp;
             distinctSensorCount = sensorLastObserved.Count;
             currentlyDetected = observation.IsCurrentlyDetected;
+            faction = observation.Faction;
         }
 
         internal void Tick(float now, float deltaTime, PerceptionMemorySettings settings)

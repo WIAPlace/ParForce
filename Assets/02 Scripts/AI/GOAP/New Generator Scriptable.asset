@@ -20,6 +20,11 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/Goals/WanderGoal.cs
       <Id>k__BackingField: Wander-4a52b754-28d3-4680-86de-150fccb74267
+    - <Name>k__BackingField: EliminateThreatGoal
+      fullName: CrashKonijn.Goap.Wolf.EliminateThreatGoal, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Goals/EliminateThreatGoal.cs
+      <Id>k__BackingField: EliminateThreat-5d4d200a-d78d-4990-93a0-634eab4b749e
     actions:
     - <Name>k__BackingField: MeleeAttackAction
       fullName: CrashKonijn.Goap.Wolf.MeleeAttackAction, Assembly-CSharp, Version=0.0.0.0,

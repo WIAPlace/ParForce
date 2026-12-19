@@ -26,7 +26,7 @@ namespace Game.AI.Perception.Tests
             for (int i = 0; i < scentPointsToEmit; i++)
             {
                 Vector3 offset = distributePointsInVolume ? Random.insideUnitSphere * testRadius : Random.insideUnitCircle * testRadius;
-                manager.AddScentPoint(transform, scentProfile, transform.position + offset);
+                manager.AddScentPoint(transform, scentProfile, transform.position + offset, 0);
             }
             float elapsed = (Time.realtimeSinceStartup - start) * 1000f;
             Debug.Log($"[Perception Performance] Emitted {scentPointsToEmit} scent points in {elapsed:F3}ms. Active points: {manager.ActivePointCount}.", this);
@@ -57,7 +57,7 @@ namespace Game.AI.Perception.Tests
             if (manager == null) return;
             float start = Time.realtimeSinceStartup;
             for (int i = 0; i < soundEventsToEmit; i++)
-                manager.EmitSound(transform, transform.position + Random.insideUnitSphere * testRadius * 0.25f, 1f, testRadius);
+                manager.EmitSound(transform, transform.position + Random.insideUnitSphere * testRadius * 0.25f, 1f, testRadius,0);
             float elapsed = (Time.realtimeSinceStartup - start) * 1000f;
             Debug.Log($"[Perception Performance] Dispatched {soundEventsToEmit} sound events in {elapsed:F3}ms. Last candidate count: {manager.LastCandidateCount}; last notified: {manager.LastDispatchReceiverCount}.", this);
         }

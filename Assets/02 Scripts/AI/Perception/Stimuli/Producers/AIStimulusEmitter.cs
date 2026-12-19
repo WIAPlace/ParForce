@@ -8,6 +8,7 @@ namespace Game.AI.Perception
     {
         [SerializeField] private AIStimulusProfile profile;
         [SerializeField] private Transform emissionPoint;
+        [SerializeField] private AIFaction faction;
 
         public AIStimulusProfile Profile => profile;
 
@@ -28,7 +29,7 @@ namespace Game.AI.Perception
 
             Vector3 position = emissionPoint != null ? emissionPoint.position : transform.position;
             return manager.Emit(new AIStimulusRequest(
-                profile.type, transform, position, profile.intensity, profile.radius));
+                profile.type, transform, position, profile.intensity, profile.radius, faction.FactionId));
         }
 
         public int EmitAt(Vector3 position, float intensity, float radius)
@@ -38,7 +39,7 @@ namespace Game.AI.Perception
 
             return manager.Emit(new AIStimulusRequest(
                 profile != null ? profile.type : AIStimulusType.Sound,
-                transform, position, intensity, radius));
+                transform, position, intensity, radius,faction.FactionId));
         }
     }
 }

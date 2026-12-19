@@ -9,7 +9,7 @@ namespace Game.AI.Perception
     {
         [SerializeField] private AIThreatProfile profile;
         [SerializeField, Min(0f)] private float baseThreatOverride = -1f;
-        [SerializeField] private AIThreatFaction faction;
+        [SerializeField] private AIFaction faction;
         [SerializeField] private bool debugEnabled = true;
         [SerializeField] private bool drawAssessmentRadius = true;
 
@@ -28,7 +28,7 @@ namespace Game.AI.Perception
         public float EnemyPressure => enemyPressure;
         public int NearbyAllies => nearbyAllies;
         public int NearbyEnemies => nearbyEnemies;
-        public AIThreatFaction Faction => faction != null ? faction : GetComponent<AIThreatFaction>();
+        public AIFaction Faction => faction != null ? faction : GetComponent<AIFaction>();
         public float AssessmentRadius => profile != null ? profile.AssessmentRadius : 12f;
         public float AllySupportWeight => profile != null ? profile.AllySupportWeight : 0.5f;
         public float EnemyPressureWeight => profile != null ? profile.EnemyPressureWeight : 0.75f;
@@ -38,7 +38,7 @@ namespace Game.AI.Perception
 
         private void Awake()
         {
-            if (faction == null) faction = GetComponent<AIThreatFaction>();
+            if (faction == null) faction = GetComponent<AIFaction>();
             actualThreat = BaseThreat;
         }
         private void OnEnable() => TryRegister();

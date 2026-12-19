@@ -18,12 +18,18 @@ namespace Game.AI.Perception
         private float nextEmissionTime;
         private Vector3 lastEmissionPosition;
         private bool hasEmitted;
+        private int faction = 0;
 
         public AIScentProfile Profile => profile;
 
         public override void OnNetworkSpawn()
         {
             if(!IsServer) return;
+            if(TryGetComponent<AIFaction>(out AIFaction aIFaction))
+            {
+                faction = aIFaction.FactionId;
+            }
+            else faction = 0; 
             if (emitOnStart) EmitScent();
         }
 
@@ -53,7 +59,7 @@ namespace Game.AI.Perception
             }
 
             Vector3 position = emissionPoint != null ? emissionPoint.position : transform.position;
-            manager.AddScentPoint(transform, profile, position, intensityMultiplier);
+            manager.AddScentPoint(transform, profile, position, faction, intensityMultiplier);
             lastEmissionPosition = position;
             hasEmitted = true;
             nextEmissionTime = Time.time + Mathf.Max(0.02f, profile.emissionInterval);

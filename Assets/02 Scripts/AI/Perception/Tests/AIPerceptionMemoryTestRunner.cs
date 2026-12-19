@@ -88,7 +88,7 @@ namespace Game.AI.Perception
             var observation = new PerceptionObservation(
                 type, sourceId, source,
                 testTarget != null ? testTarget.position : transform.position + transform.forward * 3f,
-                confidence, Time.time, true);
+                confidence, Time.time, true,0);
             memory.DebugInjectObservation(observation);
         }
     }

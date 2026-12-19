@@ -22,7 +22,7 @@ namespace Game.AI.Perception.Tests
                 return;
             }
             Vector3 position = emissionPoint != null ? emissionPoint.position : transform.position;
-            manager.AddScentPoint(transform, testProfile, position, intensityMultiplier);
+            manager.AddScentPoint(transform, testProfile, position, 0,intensityMultiplier);
             Debug.Log($"[Smell Test] Added '{testProfile.scentId}' scent point at {position}. Active points: {manager.ActivePointCount}.", this);
         }
 

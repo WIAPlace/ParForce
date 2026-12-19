@@ -2,6 +2,8 @@ using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections.Generic;
+using Game.AI.Perception;
+
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -9,10 +11,12 @@ using UnityEditor;
 public class NetworkEntity : NetworkBehaviour
 {
     private NetworkThreatEntity networkThreat;
+    private AIFaction faction;
+    
 
     public EntityData Data;
     public int baseHealth;
-    public Team team;
+    public int team => faction.FactionId;
     public int currentHealth => Data.Health;
     public float baseThreat; 
 
@@ -43,6 +47,7 @@ public class NetworkEntity : NetworkBehaviour
     {
         if (IsServer)
         {
+            faction = GetComponent<AIFaction>();
             Data = new EntityData(transform,team,baseHealth,baseThreat,this);
             EntityRegistry.Instance.RegisterEntity(gameObject, Data);
             networkThreat = new NetworkThreatEntity((int)team,this);

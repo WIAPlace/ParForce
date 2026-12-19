@@ -12,10 +12,11 @@ namespace Game.AI.Perception
         public float Intensity;
         public float Radius;
         public float Timestamp;
+        public int Faction;
 
         public AIStimulus(
             AIStimulusType type, int sourceId, Transform source,
-            Vector3 position, float intensity, float radius, float timestamp)
+            Vector3 position, float intensity, float radius, float timestamp,int faction)
         {
             Type = type;
             SourceId = sourceId;
@@ -24,6 +25,7 @@ namespace Game.AI.Perception
             Intensity = Mathf.Clamp01(intensity);
             Radius = Mathf.Max(0f, radius);
             Timestamp = timestamp;
+            Faction = faction;
         }
     }
 }

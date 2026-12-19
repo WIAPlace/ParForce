@@ -86,14 +86,14 @@ namespace Game.AI.Perception
 
             float allyPower = 0f, enemyPower = 0f;
             int allies = 0, enemies = 0;
-            AIThreatFaction ownFaction = subject.Faction;
+            AIFaction ownFaction = subject.Faction;
             for (int i = 0; i < candidates.Count; i++)
             {
                 AIThreatAssessment other = candidates[i];
                 if (other == null || other == subject || !other.isActiveAndEnabled) continue;
                 float distanceSq = (other.transform.position - position).sqrMagnitude;
                 if (distanceSq <= 0.0001f || distanceSq > radiusSq) continue;
-                AIThreatFaction otherFaction = other.Faction;
+                AIFaction otherFaction = other.Faction;
                 if (ownFaction == null || otherFaction == null || ownFaction.FactionId == 0 || otherFaction.FactionId == 0) continue;
                 float distanceFactor = 1f - Mathf.Sqrt(distanceSq) / Mathf.Max(0.01f, radius);
                 float contribution = other.BaseThreat * distanceFactor;

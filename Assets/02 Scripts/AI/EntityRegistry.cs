@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Game.AI.Perception;
 
 
 public class EntityRegistry : MonoBehaviour
@@ -34,37 +35,27 @@ public class EntityRegistry : MonoBehaviour
         if (obj == null) return;
         int InstanceID = obj.GetInstanceID();
         Entities.Remove(InstanceID);
-
-
     }
 
-    // Helper method for AI decision making
-    public EntityData GetClosestEnemy(Vector3 myPosition, Team myTeam)
+    public EntityData GetEntityData(GameObject obj)
     {
-        EntityData closest = null;
-        float minDistanceSqr = Mathf.Infinity;
-
-        foreach (var kvp in Entities)
+        if(obj = null) return null;
+        int id = obj.GetInstanceID();
+        
+        if (Entities.TryGetValue(id, out EntityData data))
         {
-            EntityData data = kvp.Value;
-
-            // Skip self, teammates, or dead entities
-            if (data.Team == myTeam || data.Transform == null)
-                continue;
-
-            // sqrMagnitude is much faster than Vector3.Distance for comparisons
-            float distSqr = (data.Position - myPosition).sqrMagnitude;
-            if (distSqr < minDistanceSqr)
-            {
-                minDistanceSqr = distSqr;
-                closest = data;
-            }
+            return data;
         }
-
-        return closest;
-    }
-
-    
+        else return null;
+    }    
+    public EntityData GetEntityData(int id)
+    {      
+        if (Entities.TryGetValue(id, out EntityData data))
+        {
+            return data;
+        }
+        else return null;
+    }    
 }
 // EntityRegistry.Instance.RegisterEntity(gameObject, Data);
 
@@ -73,7 +64,7 @@ public enum Team { Player, Enemy, Neutral }
 public class EntityData
 {
     public Transform Transform;
-    public Team Team;
+    public int Team;
     public int Health;
     public float BaseThreat;
     public float CurrentThreat;
@@ -82,8 +73,9 @@ public class EntityData
     public Vector3 Position => Transform != null ? Transform.position : Vector3.zero;
 
     public NetworkEntity Entity {get;private set;}
+    
 
-    public EntityData(Transform transform, Team team, int health, float baseThreat,NetworkEntity entity)
+    public EntityData(Transform transform, int team, int health, float baseThreat,NetworkEntity entity)
     {
         Transform = transform;
         Team = team;

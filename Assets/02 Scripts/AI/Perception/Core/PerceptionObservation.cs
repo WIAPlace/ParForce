@@ -16,6 +16,7 @@ namespace Game.AI.Perception
         [Range(0f, 1f)] public float Confidence;
         public float Timestamp;
         public bool IsCurrentlyDetected;
+        public int Faction;
 
         public PerceptionObservation(
             PerceptionType type,
@@ -24,7 +25,8 @@ namespace Game.AI.Perception
             Vector3 position,
             float confidence,
             float timestamp,
-            bool isCurrentlyDetected)
+            bool isCurrentlyDetected,
+            int faction = 0)
         {
             Type = type;
             SourceId = sourceId;
@@ -33,6 +35,7 @@ namespace Game.AI.Perception
             Confidence = Mathf.Clamp01(confidence);
             Timestamp = timestamp;
             IsCurrentlyDetected = isCurrentlyDetected;
+            Faction = faction;
         }
     }
 }

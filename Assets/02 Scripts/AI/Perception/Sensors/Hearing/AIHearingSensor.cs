@@ -93,7 +93,8 @@ namespace Game.AI.Perception
                 stimulus.Position,
                 confidence,
                 Time.time,
-                true);
+                true,
+                stimulus.Faction);
 
             ObservationProduced?.Invoke(observation);
             DrawReceivedStimulus(origin, stimulus.Position, confidence, obstructed);

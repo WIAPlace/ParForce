@@ -13,9 +13,10 @@ namespace Game.AI.Perception
         public float Radius { get; }
         public float CreatedAt { get; }
         public float ExpiresAt { get; }
+        public int Faction {get; }
 
         public AIScentTrailPoint(int sourceId, Transform source, AIScentProfile profile,
-            Vector3 position, float intensity, float radius, float createdAt, float lifetime)
+            Vector3 position, float intensity, float radius, float createdAt, float lifetime, int faction)
         {
             SourceId = sourceId;
             Source = source;
@@ -25,6 +26,7 @@ namespace Game.AI.Perception
             Radius = Mathf.Max(0.1f, radius);
             CreatedAt = createdAt;
             ExpiresAt = createdAt + Mathf.Max(0.1f, lifetime);
+            Faction = faction;
         }
 
         public float Age(float now) => Mathf.Max(0f, now - CreatedAt);

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIScentProfile
   scentId: Generic
   intensity: 1
-  detectionRadius: 18
+  detectionRadius: 100
   trailLifetime: 30
   emissionInterval: 0.5
   maxTrailPoints: 64

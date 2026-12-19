@@ -6456,7 +6456,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
   GlobalObjectIdHash: 132579053
   InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
+  m_InScenePlacedDisabledByDefault: 1
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
@@ -6703,7 +6703,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionManager
   ShowTopMostFoldoutHeaderGroup: 1
   maxSensorTasksPerFrame: 16
-  budgetMilliseconds: 1.5
+  budgetMilliseconds: 0.3
   staggerInitialExecution: 1
   maximumInitialOffset: 0.2
 --- !u!4 &1618207319
@@ -6753,7 +6753,7 @@ MonoBehaviour:
   debugEnabled: 1
   drawTrailPoints: 1
   drawWind: 1
-  spatialCellSize: 8
+  spatialCellSize: 12
 --- !u!114 &1618207322
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8189,6 +8189,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 715253275703709756, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: emitOnStart
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 715253275703709756, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: debugEnabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 715253275703709756, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: emitWhileMoving
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 797381268760407020, guid: 298c7783687139846b17d8289c72502a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -19.63721
@@ -8240,6 +8252,30 @@ PrefabInstance:
     - target: {fileID: 2641757081560535109, guid: 298c7783687139846b17d8289c72502a, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 3793777667
+      objectReference: {fileID: 0}
+    - target: {fileID: 3580287771319960528, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: m_Speed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5533509865744370571, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: debugEnabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5533509865744370571, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: drawSuppressionLines
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7549415797467297412, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: debugEnabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7830865170680601526, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: debugEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8200271623319843326, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: debugEnabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8303397302740022548, guid: 298c7783687139846b17d8289c72502a, type: 3}
       propertyPath: m_Name

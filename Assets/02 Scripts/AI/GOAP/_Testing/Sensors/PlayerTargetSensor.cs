@@ -18,12 +18,10 @@ public class PlayerTargetSensor : LocalTargetSensorBase, IInjectable
 
     public override ITarget Sense(IActionReceiver agent, IComponentReference references, ITarget existingTarget)
     {
+        if(existingTarget is DynamicPositionTarget) return existingTarget;
+
         var data = references.GetCachedComponent<NetworkEntity>();
-        if(existingTarget is PositionTarget positionTarget)
-        {
-            return positionTarget.SetPosition(data.CurrentTarget);
-        }
-        return new PositionTarget(data.CurrentTarget);
+        return new DynamicPositionTarget(()=>data.CurrentTarget);
     }
 
     public void Inject(GoapInjector injector)

@@ -60,6 +60,10 @@ namespace Game.AI.Perception
                 (stimulus.Source == transform || stimulus.Source.IsChildOf(transform)))
                 return;
 
+            if (owner != null && owner.SuppressionManager != null &&
+                owner.SuppressionManager.IsTargetSuppressed(PerceptionType.Hearing, stimulus.Source, stimulus.SourceId))
+                return;
+
             Vector3 origin = earPoint != null ? earPoint.position : transform.position;
             Vector3 offset = stimulus.Position - origin;
             float distance = offset.magnitude;

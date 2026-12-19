@@ -15,10 +15,12 @@ namespace Game.AI.Perception
             new List<IAIPerceptionStimulusReceiver>();
         private bool hasStarted;
         private AIPerceptionMemory memory;
+        private AIPerceptionSuppressionManager suppressionManager;
 
         public IReadOnlyList<IAIPerceptionSensor> Sensors => sensors;
         public IReadOnlyList<IAIPerceptionStimulusReceiver> StimulusReceivers => stimulusReceivers;
         public bool IsInitialized { get; private set; }
+        public AIPerceptionSuppressionManager SuppressionManager => suppressionManager;
 
         public override void OnNetworkSpawn()
         {
@@ -72,6 +74,10 @@ namespace Game.AI.Perception
                 }
             }
 
+            suppressionManager = GetComponent<AIPerceptionSuppressionManager>();
+            if (suppressionManager != null)
+                suppressionManager.Initialize(this);
+
             memory = GetComponent<AIPerceptionMemory>();
             if (memory != null)
                 memory.Initialize(this, components);
@@ -100,6 +106,9 @@ namespace Game.AI.Perception
                 memory.Shutdown();
                 memory = null;
             }
+
+            if (suppressionManager != null)
+                suppressionManager.Shutdown();
 
             AIPerceptionManager perceptionManager = AIPerceptionManager.Instance;
             AIStimulusManager stimulusManager = AIStimulusManager.Instance;

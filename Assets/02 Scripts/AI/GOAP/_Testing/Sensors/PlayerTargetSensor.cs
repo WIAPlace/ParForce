@@ -5,7 +5,6 @@ using UnityEngine;
 public class PlayerTargetSensor : LocalTargetSensorBase, IInjectable
 {
     private AttackConfigSO attackConfig;
-    public Collider[] colliders = new Collider[4];
 
     public override void Created()
     {
@@ -20,7 +19,11 @@ public class PlayerTargetSensor : LocalTargetSensorBase, IInjectable
     public override ITarget Sense(IActionReceiver agent, IComponentReference references, ITarget existingTarget)
     {
         var data = references.GetCachedComponent<NetworkEntity>();
-        return data?.CurrentTarget != null ? new TransformTarget(data.CurrentTarget) : null;
+        if(existingTarget is PositionTarget positionTarget)
+        {
+            return positionTarget.SetPosition(data.CurrentTarget);
+        }
+        return new PositionTarget(data.CurrentTarget);
     }
 
     public void Inject(GoapInjector injector)

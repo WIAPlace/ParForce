@@ -41,7 +41,7 @@ public class NetworkEntity : NetworkBehaviour
 
     public Vector3 EyePosition => transform.position + Vector3.up * eyeHeightOffset;
 
-    public Transform CurrentTarget;
+    public Vector3 CurrentTarget;
 
     public override void OnNetworkSpawn()
     {

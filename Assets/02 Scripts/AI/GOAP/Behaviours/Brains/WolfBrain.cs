@@ -80,7 +80,7 @@ public class WolfBrain : NetworkBehaviour
 
             if(targetRecord != null)
             {
-                networkEntity.CurrentTarget = targetRecord.Source;
+                networkEntity.CurrentTarget = targetRecord.LastKnownPosition;
                 if(provider.CurrentPlan?.Goal is not TestKillPlayerGoal)provider.RequestGoal<TestKillPlayerGoal>(true);
             }
         }

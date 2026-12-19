@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -49,6 +50,10 @@ namespace Game.AI.Perception
             Vector3 origin = nosePoint != null ? nosePoint.position : transform.position;
             manager.Query(origin, config.smellRange, nearbyPoints, config.scentIdFilter,
                 config.maximumScentAge, config.preferredScentAge, config.freshnessFalloff, config.minimumFreshness);
+
+            // remove the closest one if there are others.
+            //TryRemoveClosestPoint();
+
             samplesProcessed += nearbyPoints.Count;
 
             strongestPoint = null;
@@ -60,11 +65,15 @@ namespace Game.AI.Perception
             for (int i = 0; i < nearbyPoints.Count; i++)
             {
                 AIScentTrailPoint point = nearbyPoints[i];
+                if (Owner != null && Owner.SuppressionManager != null &&
+                    Owner.SuppressionManager.IsTargetSuppressed(PerceptionType.Smell, point.Source, point.SourceId))
+                    continue;
+
                 float age = point.Age(Time.time);
                 float freshness = point.EvaluateFreshness(Time.time, config.maximumScentAge,
                     config.preferredScentAge, config.freshnessFalloff);
                 if (config.minimumFreshness > 0f && freshness < config.minimumFreshness) continue;
-                float distance = Vector3.Distance(origin, point.Position);
+                float distance = (origin - point.Position).magnitude;
                 float effectiveRange = Mathf.Min(config.smellRange, point.Radius);
                 float distance01 = Mathf.Clamp01(distance / Mathf.Max(0.1f, effectiveRange));
                 float falloff = config.distanceFalloff != null
@@ -211,6 +220,28 @@ namespace Game.AI.Perception
         {
             nearbyPoints.Clear();
             strongestPoint = null;
+        }
+
+        // remove the closest point
+        private void TryRemoveClosestPoint()
+        {
+            // if there is only one return
+            if(nearbyPoints.Count<2) return;
+
+            AIScentTrailPoint closestPoint = null;
+            float nearestDistance = 1000;
+            Vector3 origin = nosePoint != null ? nosePoint.position : transform.position;
+
+            foreach(AIScentTrailPoint point in nearbyPoints)
+            {
+                float distance = (origin - point.Position).magnitude;  
+                if(distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    closestPoint = point;
+                }
+            }
+            nearbyPoints.Remove(closestPoint);
         }
     }
 }

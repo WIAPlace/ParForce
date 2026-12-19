@@ -29,6 +29,7 @@ GameObject:
   - component: {fileID: 4315479490567232128}
   - component: {fileID: 5822175452862847450}
   - component: {fileID: 715253275703709756}
+  - component: {fileID: 5533509865744370571}
   m_Layer: 0
   m_Name: TestAgent
   m_TagString: Untagged
@@ -63,7 +64,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1622270119
+  GlobalObjectIdHash: 3793777667
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -311,9 +312,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkEntity
   ShowTopMostFoldoutHeaderGroup: 1
-  perceptionTarget: {fileID: 6346435165251234099}
   baseHealth: 10
-  team: 1
   baseThreat: 100
   shape: 0
   detectionRadius: 10
@@ -324,7 +323,7 @@ MonoBehaviour:
   showThreatLabel: 1
   labelHeightOffset: 1
   labelFontSize: 30
-  CurrentTarget: {fileID: 0}
+  CurrentTarget: {x: 0, y: 0, z: 0}
 --- !u!114 &2005020932104839508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -400,7 +399,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionTarget
   ShowTopMostFoldoutHeaderGroup: 1
-  targetId: 
   aimPoint: {fileID: 797381268760407020}
 --- !u!114 &3767187020123728267
 MonoBehaviour:
@@ -461,3 +459,20 @@ MonoBehaviour:
   minimumMovementDistance: 0.35
   intensityMultiplier: 1
   debugEnabled: 1
+--- !u!114 &5533509865744370571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40938502b4764f96a69ac9fa5763eab2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionSuppressionManager
+  suppressSmellWhenVisible: 1
+  suppressHearingWhenVisible: 1
+  resumeDelay: 0.75
+  debugEnabled: 1
+  drawSuppressionLines: 1

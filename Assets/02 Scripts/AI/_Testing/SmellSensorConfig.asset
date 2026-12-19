@@ -21,7 +21,7 @@ MonoBehaviour:
   scentIdFilter: 
   sampleSelectionMode: 0
   maximumScentAge: 90
-  preferredScentAge: 8
+  preferredScentAge: 1
   freshnessFalloff: 1.2
   freshnessPriority: 0.85
   minimumFreshness: 0.05

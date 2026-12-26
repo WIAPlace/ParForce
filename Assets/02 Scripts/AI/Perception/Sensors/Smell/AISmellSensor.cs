@@ -51,9 +51,6 @@ namespace Game.AI.Perception
             manager.Query(origin, config.smellRange, nearbyPoints, config.scentIdFilter,
                 config.maximumScentAge, config.preferredScentAge, config.freshnessFalloff, config.minimumFreshness);
 
-            // remove the closest one if there are others.
-            //TryRemoveClosestPoint();
-
             samplesProcessed += nearbyPoints.Count;
 
             strongestPoint = null;
@@ -220,28 +217,6 @@ namespace Game.AI.Perception
         {
             nearbyPoints.Clear();
             strongestPoint = null;
-        }
-
-        // remove the closest point
-        private void TryRemoveClosestPoint()
-        {
-            // if there is only one return
-            if(nearbyPoints.Count<2) return;
-
-            AIScentTrailPoint closestPoint = null;
-            float nearestDistance = 1000;
-            Vector3 origin = nosePoint != null ? nosePoint.position : transform.position;
-
-            foreach(AIScentTrailPoint point in nearbyPoints)
-            {
-                float distance = (origin - point.Position).magnitude;  
-                if(distance < nearestDistance)
-                {
-                    nearestDistance = distance;
-                    closestPoint = point;
-                }
-            }
-            nearbyPoints.Remove(closestPoint);
         }
     }
 }

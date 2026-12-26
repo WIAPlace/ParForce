@@ -12,7 +12,7 @@ namespace Game.AI.Perception
     [DisallowMultipleComponent]
     public sealed class AISightSensor : AIPerceptionSensorBase, IPerceptionObservationSource
     {
-                [SerializeField] private Transform eyePoint;
+        [SerializeField] private Transform eyePoint;
         [SerializeField] private bool debugEnabled = true;
 
         private Collider[] _overlapResults;
@@ -201,7 +201,7 @@ namespace Game.AI.Perception
                     continue;
 
                 // Ignore the target's own colliders and colliders belonging to this AI.
-                AIPerceptionTarget hitTarget = hitCollider.GetComponentInParent<AIPerceptionTarget>();
+                AIPerceptionTarget hitTarget = AIPerceptionManager.Instance.GetTarget(hitCollider.gameObject);
                 if (hitTarget == target)
                     continue;
 

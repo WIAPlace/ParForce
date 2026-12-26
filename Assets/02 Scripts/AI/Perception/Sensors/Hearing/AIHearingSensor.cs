@@ -59,7 +59,8 @@ namespace Game.AI.Perception
             if (stimulus.Source != null &&
                 (stimulus.Source == transform || stimulus.Source.IsChildOf(transform)))
                 return;
-
+            
+            // if hearing is supressed dont continue.
             if (owner != null && owner.SuppressionManager != null &&
                 owner.SuppressionManager.IsTargetSuppressed(PerceptionType.Hearing, stimulus.Source, stimulus.SourceId))
                 return;

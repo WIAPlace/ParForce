@@ -3974,7 +3974,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1099899839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8252,10 +8252,6 @@ PrefabInstance:
     - target: {fileID: 2641757081560535109, guid: 298c7783687139846b17d8289c72502a, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 3793777667
-      objectReference: {fileID: 0}
-    - target: {fileID: 3580287771319960528, guid: 298c7783687139846b17d8289c72502a, type: 3}
-      propertyPath: m_Speed
-      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5533509865744370571, guid: 298c7783687139846b17d8289c72502a, type: 3}
       propertyPath: debugEnabled

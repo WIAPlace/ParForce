@@ -13,7 +13,4 @@ public abstract class PerceptionBehaviourBase : MonoBehaviour
         memory = GetComponent<AIPerceptionMemory>();
         IsInitialized = true;
     }
-
-    // Basic Function To get the last remembered guy.
-    public abstract Transform GetTargetInSight(); 
 }

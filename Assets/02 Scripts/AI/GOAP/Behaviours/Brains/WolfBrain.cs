@@ -15,6 +15,7 @@ public class WolfBrain : NetworkBehaviour
     private NetworkEntity networkEntity;
     private float timer = 0;
     private AIPerceptionMemory memory;
+    private WolfPerceptionBehaviour perceptionBehaviour;
 
     public override void OnNetworkSpawn()
     {
@@ -23,20 +24,23 @@ public class WolfBrain : NetworkBehaviour
         navMeshAgent = GetComponent<NavMeshAgent>();
         networkEntity = GetComponent<NetworkEntity>();
         memory = GetComponent<AIPerceptionMemory>();
+        perceptionBehaviour = GetComponent<WolfPerceptionBehaviour>();
 
         goap = FindFirstObjectByType<GoapBehaviour>();
-
+        
         if (!IsServer)
         {
             agentBehaviour.enabled = false;
             provider.enabled = false;
             navMeshAgent.enabled = false;
             memory.enabled = false;
+            perceptionBehaviour.enabled = false;
 
             return;
         }
 
         agentBehaviour.ActionProvider = provider;
+        perceptionBehaviour.Initialize();
 
         if(provider.AgentTypeBehaviour == null)
         {

@@ -39,7 +39,7 @@ public class EntityRegistry : MonoBehaviour
 
     public EntityData GetEntityData(GameObject obj)
     {
-        if(obj = null) return null;
+        if(obj == null) return null;
         int id = obj.GetInstanceID();
         
         if (Entities.TryGetValue(id, out EntityData data))
@@ -66,8 +66,10 @@ public class EntityData
     public Transform Transform;
     public int Team;
     public int Health;
+    public float HealthPercentage => Entity!=null && Entity.baseHealth > 0f ? Health / Entity.baseHealth : 0f;
     public float BaseThreat;
     public float CurrentThreat;
+
 
     // A helpful property to always get the live position without manual updates
     public Vector3 Position => Transform != null ? Transform.position : Vector3.zero;

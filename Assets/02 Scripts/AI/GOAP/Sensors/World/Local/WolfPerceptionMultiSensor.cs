@@ -11,6 +11,9 @@ public class WolfPerceptionMultiSensor : MultiSensorBase
     {
         AddLocalWorldSensor<CanSeePrey>((wolf, refs) => refs.GetCachedComponent<WolfPerceptionBehaviour>().HasSight ? 1 : 0);
         AddLocalWorldSensor<AllyCount>((wolf, refs) => refs.GetCachedComponent<WolfPerceptionBehaviour>().AllyCount);
-        //AddLocalTargetSensor<CurrentPreyTarget>((wolf, refs, prev) => new TransformTarget(refs.GetCachedComponent<WolfPerceptionBehaviour>().GetTargetInSight()));
+        /*AddLocalTargetSensor<CurrentPreyTarget>((wolf, refs, prev) =>
+        {
+            
+        });*/
     }
 }

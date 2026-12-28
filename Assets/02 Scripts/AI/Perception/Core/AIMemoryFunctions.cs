@@ -110,7 +110,7 @@ public static class AIMemoryFunctions
     }
 
     // Get the Lowest threat
-    public static PerceptionMemoryRecord GetLowestThreat(List<PerceptionMemoryRecord> records)
+    public static PerceptionMemoryRecord GetLowestThreat(IReadOnlyList<PerceptionMemoryRecord> records)
     {
         PerceptionMemoryRecord lowestThreat = null;
         float lowThreat = 1000f;
@@ -118,6 +118,8 @@ public static class AIMemoryFunctions
         int count = records.Count;
         for(int i = 0; i < count; i++)
         {
+            
+            if(records[i].Source.gameObject == null) continue;
             float currentThreat = EntityRegistry.Instance.GetEntityData(records[i].Source.gameObject).CurrentThreat;
             
             // fall back likley needed in cases where this is the same;

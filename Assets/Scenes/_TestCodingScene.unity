@@ -6345,6 +6345,10 @@ PrefabInstance:
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 3793777667
       objectReference: {fileID: 0}
+    - target: {fileID: 5308139058566900328, guid: 298c7783687139846b17d8289c72502a, type: 3}
+      propertyPath: hierarchyRank
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5533509865744370571, guid: 298c7783687139846b17d8289c72502a, type: 3}
       propertyPath: debugEnabled
       value: 0
@@ -7161,6 +7165,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7508717426929118803, guid: 4475c921b2bcbe1429d19775616ba023, type: 3}
   m_PrefabInstance: {fileID: 89085971}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1769695471 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8733937769726008260, guid: a9aed6338f1623547bfc75a076be330c, type: 3}
+  m_PrefabInstance: {fileID: 9025626602437698123}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1769695476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1769695471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: badae09873b34094e87a20db3a7d5988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PackProximityManager
+  joinRadius: 15
+  leaveRadius: 30
+  disconnectGraceTime: 5
+  maxPackSize: 6
+  agentsPerFrame: 15
+  drawSpatialGrid: 1
+  drawSelectedAgentRadii: 1
 --- !u!1001 &1770050127
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8602,7 +8630,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8733937769726008260, guid: a9aed6338f1623547bfc75a076be330c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1769695476}
   m_SourcePrefab: {fileID: 100100000, guid: a9aed6338f1623547bfc75a076be330c, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

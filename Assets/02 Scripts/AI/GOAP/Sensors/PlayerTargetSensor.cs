@@ -20,8 +20,8 @@ public class PlayerTargetSensor : LocalTargetSensorBase, IInjectable
     {
         if(existingTarget is DynamicPositionTarget) return existingTarget;
 
-        var data = references.GetCachedComponent<NetworkEntity>();
-        return new DynamicPositionTarget(()=>data.CurrentTarget);
+        var data = references.GetCachedComponent<WolfPerceptionBehaviour>();
+        return new DynamicPositionTarget(()=>data.CurrentTargetPosition);
     }
 
     public void Inject(GoapInjector injector)

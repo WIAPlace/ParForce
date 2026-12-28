@@ -15,44 +15,89 @@ MonoBehaviour:
   nameSpace: CrashKonijn.Goap.Wolf
   scripts:
     goals:
-    - <Name>k__BackingField: WanderGoal
-      fullName: CrashKonijn.Goap.Wolf.WanderGoal, Assembly-CSharp, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
-      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/Goals/WanderGoal.cs
-      <Id>k__BackingField: Wander-4a52b754-28d3-4680-86de-150fccb74267
     - <Name>k__BackingField: EliminateThreatGoal
       fullName: CrashKonijn.Goap.Wolf.EliminateThreatGoal, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Goals/EliminateThreatGoal.cs
       <Id>k__BackingField: EliminateThreat-5d4d200a-d78d-4990-93a0-634eab4b749e
+    - <Name>k__BackingField: GroupUpGoal
+      fullName: CrashKonijn.Goap.Wolf.GroupUpGoal, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Goals/GroupUpGoal.cs
+      <Id>k__BackingField: GroupUp-127ec27c-6f7f-4cc7-91a0-1e56d7345a66
+    - <Name>k__BackingField: WanderGoal
+      fullName: CrashKonijn.Goap.Wolf.WanderGoal, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Goals/WanderGoal.cs
+      <Id>k__BackingField: Wander-4a52b754-28d3-4680-86de-150fccb74267
     actions:
     - <Name>k__BackingField: MeleeAttackAction
       fullName: CrashKonijn.Goap.Wolf.MeleeAttackAction, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
-      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/Actions/MeleeAttackAction.cs
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Actions/MeleeAttackAction.cs
       <Id>k__BackingField: MeleeAttack-8507e1bb-7c49-45c5-85bc-cda69f9e0e96
     - <Name>k__BackingField: WanderAction
       fullName: CrashKonijn.Goap.Wolf.WanderAction, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
-      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/Actions/WanderAction.cs
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Actions/WanderAction.cs
       <Id>k__BackingField: Wander-3f625934-0dc6-48f4-84a8-6632e7c5ee74
     worldSensors: []
     worldKeys:
+    - <Name>k__BackingField: AllyCount
+      fullName: CrashKonijn.Goap.Wolf.AllyCount, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/AllyCount.cs
+      <Id>k__BackingField: AllyCount-7f0936a0-cf47-4c2d-a4e0-22f12716015a
+    - <Name>k__BackingField: CanSeePrey
+      fullName: CrashKonijn.Goap.Wolf.CanSeePrey, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/CanSeePrey.cs
+      <Id>k__BackingField: CanSeePrey-db2fae9b-c013-46ed-b700-f2363b5b575a
+    - <Name>k__BackingField: HasScentTrail
+      fullName: CrashKonijn.Goap.Wolf.HasScentTrail, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/HasScentTrail.cs
+      <Id>k__BackingField: HasScentTrail-f2ffb14f-20c0-4405-96f7-f6ec25b494dd
+    - <Name>k__BackingField: Health
+      fullName: CrashKonijn.Goap.Wolf.Health, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/Health.cs
+      <Id>k__BackingField: Health-f2cb9a4b-5acc-464f-a37d-0a40aa6a7d71
     - <Name>k__BackingField: Nothing
       fullName: CrashKonijn.Goap.Wolf.Nothing, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
-      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/WorldKeys/Nothing.cs
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/Nothing.cs
       <Id>k__BackingField: Nothing-af3b8958-d14b-4aa5-aa83-0840706e89e9
+    - <Name>k__BackingField: Threat
+      fullName: CrashKonijn.Goap.Wolf.Threat, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/Threat.cs
+      <Id>k__BackingField: CurrentThreat-07017b10-ce4c-4fb1-982d-063cd7166e8e
     targetSensors: []
     targetKeys:
+    - <Name>k__BackingField: AllayRallyTarget
+      fullName: CrashKonijn.Goap.Wolf.AllayRallyTarget, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/TargetKeys/AllayRallyTarget.cs
+      <Id>k__BackingField: AllayRallyTarget-0d4ee975-0660-4e84-aa44-aca62b14cfdd
+    - <Name>k__BackingField: CurrentPreyTarget
+      fullName: CrashKonijn.Goap.Wolf.CurrentPreyTarget, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/TargetKeys/CurrentPreyTarget.cs
+      <Id>k__BackingField: CurrentPreyTarget-22ca3e9a-710f-4595-932f-a3a92aeb15cc
     - <Name>k__BackingField: PlayerTarget
       fullName: CrashKonijn.Goap.Wolf.PlayerTarget, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
-      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/TargetKeys/PlayerTarget.cs
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/TargetKeys/PlayerTarget.cs
       <Id>k__BackingField: 
+    - <Name>k__BackingField: ScentTrailTarget
+      fullName: CrashKonijn.Goap.Wolf.ScentTrailTarget, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/TargetKeys/ScentTrailTarget.cs
+      <Id>k__BackingField: ScentTrailTarget-40fcd47c-4184-4e99-949a-f0234c37c225
     - <Name>k__BackingField: WanderTarget
       fullName: CrashKonijn.Goap.Wolf.WanderTarget, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
-      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/_Testing/TargetKeys/WanderTarget.cs
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/TargetKeys/WanderTarget.cs
       <Id>k__BackingField: WanderTarget-dfb1fbdd-3b92-493e-bea2-595bef483645
     multiSensors: []

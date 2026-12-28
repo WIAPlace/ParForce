@@ -12,23 +12,30 @@ public class WolfPerceptionBehaviour : PerceptionBehaviourBase
 
     [SerializeField] private AIFaction faction;
 
-    private Vector3 preyTargetPosition;
+    private Vector3 currentTargetPosition;
 
-    public bool HasSight; // if has sigt of a prey target.
+    [HideInInspector] public bool HasSight; // if has sigt of a prey target.
     public int AllyCount => AlliesInView();
 
     private float timer = 0;
 
+    public Vector3 CurrentTargetPosition => currentTargetPosition;
+
     // reusable func variable to check what we are tracking.
     // the decision of what we are tracking will be decided by the sense? or some part of something?
     // 
-    private Func<Vector3> currentTargetMethod; 
-    
+    private Func<Vector3> currentTargetMethod;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        currentTargetMethod = WithLowestThreat; // set this as the default.
+    }
 
     // Reusable call by 
     public Vector3 GetTargetPosition(Func<Vector3> targetMethod)
     {
-        if(currentTargetMethod==targetMethod) return preyTargetPosition;
+        if(currentTargetMethod==targetMethod) return currentTargetPosition;
 
         else currentTargetMethod = targetMethod;
         return targetMethod();
@@ -39,12 +46,20 @@ public class WolfPerceptionBehaviour : PerceptionBehaviourBase
     {
         if(memory.TrackedTargetCount <= 0) return Vector3.zero; 
 
+        PerceptionMemoryRecord lowestThreat;
+        // prioratize sight over all else
         AIMemoryFunctions.GetAllOfSense(memory.Records,cachedRecordsA,PerceptionType.Sight);
-        // Get All of Threat (Minimum threat amount)
-        PerceptionMemoryRecord lowestThreat = AIMemoryFunctions.GetLowestThreat(cachedRecordsA);
+        if(cachedRecordsA.Count>0)
+        {   
+            // Get All of Threat (Minimum threat amount) 
+            lowestThreat = AIMemoryFunctions.GetLowestThreat(cachedRecordsA);
+        }
+        else
+        {
+            lowestThreat = AIMemoryFunctions.GetLowestThreat(memory.Records);
+        }
         return lowestThreat.LastKnownPosition;
     }
-
 
 
     public int AlliesInView()
@@ -57,14 +72,14 @@ public class WolfPerceptionBehaviour : PerceptionBehaviourBase
     {
         if(!IsInitialized) return;
         timer += Time.deltaTime;
-        if(timer < 1f) return;
+        if(timer < .1f) return;
         timer = 0; // reset timer;
         
         // if momory doesnt exist or is not initilized return
         if(memory==null || !memory.IsInitialized) return; 
 
         // set the prey position to the targetposition
-        preyTargetPosition = currentTargetMethod();
+        currentTargetPosition = currentTargetMethod();
 
     }
 }

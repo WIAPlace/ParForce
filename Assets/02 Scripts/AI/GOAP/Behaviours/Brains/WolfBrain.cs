@@ -16,6 +16,7 @@ public class WolfBrain : NetworkBehaviour
     private float timer = 0;
     private AIPerceptionMemory memory;
     private WolfPerceptionBehaviour perceptionBehaviour;
+    private PackMember member;
 
     public override void OnNetworkSpawn()
     {
@@ -25,9 +26,11 @@ public class WolfBrain : NetworkBehaviour
         networkEntity = GetComponent<NetworkEntity>();
         memory = GetComponent<AIPerceptionMemory>();
         perceptionBehaviour = GetComponent<WolfPerceptionBehaviour>();
+        member = GetComponent<PackMember>();
 
         goap = FindFirstObjectByType<GoapBehaviour>();
         
+
         if (!IsServer)
         {
             agentBehaviour.enabled = false;
@@ -59,36 +62,27 @@ public class WolfBrain : NetworkBehaviour
         
         // if momory doesnt exist or is not initilized return
         if(memory==null || !memory.IsInitialized) return; 
-
         // if nothing is in view, or memory
-        if(memory.TrackedTargetCount <= 0) return; 
+        if(memory.TrackedTargetCount <= 0) return;
 
-        // Deal with what is infront of you.
-        if(memory.CurrentlyDetectedCount > 0) 
+        if (member.IsLeader) member.Group.TickGroup(Time.deltaTime);
+
+        // 1. In Combat: Give ONE goal. The GOAP planner picks the right tactical action!
+        if (member.Group?.CurrentTarget != null)
         {
-            float minSqrDistance = Mathf.Infinity;
-            PerceptionMemoryRecord targetRecord = null;
-
-            // run through each record getting data on which will be most important to follow.
-            foreach(PerceptionMemoryRecord record in memory.Records)
-            {
-                Vector3 offset = record.LastKnownPosition - transform.position;
-                float sqrDistance = offset.sqrMagnitude;
-
-                if(sqrDistance < minSqrDistance) // if target is closer than the last
-                {
-                    minSqrDistance = sqrDistance;
-                    targetRecord = record; 
-                }
-            }
-
-            if(targetRecord != null)
-            {
-                networkEntity.CurrentTarget = targetRecord.LastKnownPosition;
-                if(provider.CurrentPlan?.Goal is not TestKillPlayerGoal)provider.RequestGoal<TestKillPlayerGoal>(true);
-            }
+            provider.RequestGoal<EliminateThreatGoal>();
+            return;
         }
-        else if(provider.CurrentPlan?.Goal is not WanderGoal) provider.RequestGoal<WanderGoal>(true);
+
+        // 2. Out of Combat: Follow leader if in a pack, otherwise wander
+        if (member.Group != null && member.Group.Members.Count > 1 && !member.IsLeader)
+        {
+            provider.RequestGoal<FollowLeaderGoal>();
+        }
+        else
+        {
+            provider.RequestGoal<WanderGoal>();
+        }
     }
 
 }

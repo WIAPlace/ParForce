@@ -13,7 +13,8 @@ public class WolfPerceptionBehaviour : PerceptionBehaviourBase
     [SerializeField] private AIFaction faction;
 
     private Vector3 currentTargetPosition;
-
+    
+    [HideInInspector] public bool HasCurrentTarget;
     [HideInInspector] public bool HasSight; // if has sigt of a prey target.
     public int AllyCount => AlliesInView();
 
@@ -44,8 +45,11 @@ public class WolfPerceptionBehaviour : PerceptionBehaviourBase
     // Get the target with lowest threat
     public Vector3 WithLowestThreat()
     {
-        if(memory.TrackedTargetCount <= 0) return Vector3.zero; 
-
+        if(memory.TrackedTargetCount <= 0) 
+        {
+            if(HasCurrentTarget) HasCurrentTarget = false;
+            return Vector3.zero; 
+        }
         PerceptionMemoryRecord lowestThreat;
         // prioratize sight over all else
         AIMemoryFunctions.GetAllOfSense(memory.Records,cachedRecordsA,PerceptionType.Sight);
@@ -58,6 +62,7 @@ public class WolfPerceptionBehaviour : PerceptionBehaviourBase
         {
             lowestThreat = AIMemoryFunctions.GetLowestThreat(memory.Records);
         }
+        if(!HasCurrentTarget) HasCurrentTarget = true;
         return lowestThreat.LastKnownPosition;
     }
 

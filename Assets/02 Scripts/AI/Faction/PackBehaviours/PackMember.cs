@@ -1,3 +1,4 @@
+using CrashKonijn.Goap.Runtime;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -23,7 +24,7 @@ public class PackMember : NetworkBehaviour
 
     [Header("Runtime State (Read by GOAP Sensors)")]
     public PackGroup Group { get; set; }
-    public PackOrder CurrentOrder { get; set; } = PackOrder.None;
+    
     public Transform CurrentGroupTarget => InGroup ? Group.CurrentTarget : null;
     public bool IsInTacticalPosition { get; set; } = false; 
 
@@ -38,9 +39,29 @@ public class PackMember : NetworkBehaviour
     public PackTacticsProfile defaultTacticsProfile;
     public float TimeOutOfRange { get; set; }
 
+    private GoapActionProvider actionProvider;
+
+    private PackOrder currentOrder = PackOrder.None;
+    public PackOrder CurrentOrder
+    {
+        get => currentOrder;
+        set
+        {
+            if (currentOrder == value) return;
+            currentOrder = value;
+
+            // Force CrashKonijn GOAP v3 to re-run sensors and re-plan immediately
+            if (actionProvider != null && actionProvider.CurrentPlan != null)
+            {
+                actionProvider.ResolveAction();
+            }
+        }
+    }
+
     public override void OnNetworkSpawn()
     {
         if(!IsHost) return;
+        actionProvider = GetComponent<GoapActionProvider>();
         InitializeSoloPack();
         PackProximityManager.Instance?.Register(this);
     }
@@ -56,6 +77,8 @@ public class PackMember : NetworkBehaviour
     {
         Group = new PackGroup(this, defaultTacticsProfile);
     }
+
+    
 
 
     void OnDrawGizmosSelected()
@@ -90,7 +113,7 @@ public class PackMember : NetworkBehaviour
         string status = IsInTacticalPosition ? "READY" : "MOVING";
         UnityEditor.Handles.Label(
             destGroundPos + Vector3.up * 0.5f,
-            $"{CurrentOrder} ({status})"
+            $"{currentOrder} ({status})"
         );
     }
 #endif

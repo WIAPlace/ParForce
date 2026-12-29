@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Harass And Execute Profile
   m_EditorClassIdentifier: Assembly-CSharp::HarassAndExecuteProfile
   frenzyHealthThreshold: 0.3
-  simultaneousAttackers: 2
-  chipWaveInterval: 3.5
+  simultaneousAttackers: 1
+  chipWaveInterval: 10

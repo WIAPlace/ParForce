@@ -9,7 +9,7 @@ public class WolfTacticsProfile : PackTacticsProfile
     [Tooltip("If true, the pack waits for flankers to get into position before rushing.")]
     public bool coordinateAmbush = true;
 
-    public override void EvaluateAndAssignOrders(PackGroup group)
+    public override void EvaluateAndAssignOrders(PackGroup group, float deltaTime)
     {
         PackMember leader = group.Leader;
         if (leader == null) return;

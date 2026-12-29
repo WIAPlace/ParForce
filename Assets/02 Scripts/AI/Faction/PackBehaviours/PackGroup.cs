@@ -9,7 +9,7 @@ public class PackGroup
 
     private PackTacticsProfile tacticsProfile;
     private float evaluationTimer;
-    private const float EVALUATION_INTERVAL = 1.0f; // Re-evaluate tactics once per second
+    private const float EVALUATION_INTERVAL = 1f; // Re-evaluate tactics once per second
 
     public float ChipAttackTimer { get; set; }
     public int AttackerRotationIndex { get; set; }
@@ -59,7 +59,7 @@ public class PackGroup
         if (evaluationTimer <= 0f)
         {
             evaluationTimer = EVALUATION_INTERVAL;
-            tacticsProfile?.EvaluateAndAssignOrders(this);
+            tacticsProfile?.EvaluateAndAssignOrders(this,EVALUATION_INTERVAL);
         }
     }
 

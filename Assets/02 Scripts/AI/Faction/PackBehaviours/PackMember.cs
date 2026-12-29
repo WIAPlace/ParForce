@@ -32,12 +32,14 @@ public class PackMember : NetworkBehaviour
     public Vector3? CurrentTacticalDestination { get; set; } = null;
 
     public bool InGroup => Group != null && Group.Members.Count > 1;
-    public bool IsLeader => Group != null && Group.Leader == this;
-    
+    public bool IsLeader => Group != null && Group.Leader == this;    
 
     [Header("Tactics Profile")]
     public PackTacticsProfile defaultTacticsProfile;
     public float TimeOutOfRange { get; set; }
+
+    [Header("Order Interpreter")]
+    [SerializeField] private PackOrderInterpreter orderInterpreter;
 
     private GoapActionProvider actionProvider;
 
@@ -58,10 +60,14 @@ public class PackMember : NetworkBehaviour
         }
     }
 
+    public float personalNoise {get;private set;}
+
     public override void OnNetworkSpawn()
     {
         if(!IsHost) return;
         actionProvider = GetComponent<GoapActionProvider>();
+        personalNoise = Random.Range(0f, 1000f); 
+        
         InitializeSoloPack();
         PackProximityManager.Instance?.Register(this);
     }
@@ -78,7 +84,12 @@ public class PackMember : NetworkBehaviour
         Group = new PackGroup(this, defaultTacticsProfile);
     }
 
-    
+    public void InterpretOrders()
+    {
+        if(orderInterpreter==null) return;
+
+        CurrentTacticalDestination = orderInterpreter.InterpretOrderedPosition(this);
+    }
 
 
     void OnDrawGizmosSelected()

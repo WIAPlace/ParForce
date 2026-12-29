@@ -215,7 +215,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 6
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -441,6 +441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WolfPerceptionBehaviour
   faction: {fileID: 3767187020123728267}
+  HasCurrentTarget: 0
   HasSight: 0
 --- !u!114 &5822175452862847450
 MonoBehaviour:
@@ -504,8 +505,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 217af3503879c9348b53548d8636fbb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PackMember
+  ShowTopMostFoldoutHeaderGroup: 1
   factionTag: Wolf
   hierarchyRank: 10
-  timeOutOfRange: 0
-  CurrentOrderedPosition: {x: 0, y: 0, z: 0}
   defaultTacticsProfile: {fileID: 11400000, guid: 2e10ec3d59273534892b37945a033c92, type: 2}
+  orderInterpreter: {fileID: 11400000, guid: ee16f2ce6d712f34384aa0bd443d2dea, type: 2}

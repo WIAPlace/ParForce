@@ -18,7 +18,7 @@ public class HarassAndExecuteProfile : PackTacticsProfile
     [Tooltip("How often (in seconds) a new wave of wolves darts in to attack.")]
     public float chipWaveInterval = 3.5f;
 
-    public override void EvaluateAndAssignOrders(PackGroup group)
+    public override void EvaluateAndAssignOrders(PackGroup group,float deltaTime)
     {
         PackMember leader = group.Leader;
         if (leader == null) return;
@@ -61,25 +61,30 @@ public class HarassAndExecuteProfile : PackTacticsProfile
             .ToList();
 
         // Advance the attacker wave timer (TickGroup runs every ~1.0s, or pass deltaTime)
-        group.ChipAttackTimer -= 1.0f; 
+        //Debug.Log("Evaluated at : " + Time.time);
+        group.ChipAttackTimer -= 1;
         if (group.ChipAttackTimer <= 0f)
         {
+            //Debug.Log("Chip at : " + Time.time);
             group.ChipAttackTimer = chipWaveInterval;
-            group.AttackerRotationIndex = (group.AttackerRotationIndex + simultaneousAttackers) % activeWolves.Count;
+            group.AttackerRotationIndex = (group.AttackerRotationIndex + 1) % activeWolves.Count;
+
+            // Pick 'simultaneousAttackers' wolves starting at the current rotation index to lunge in
+            int attackersToPick = Mathf.Min(simultaneousAttackers, activeWolves.Count);
+            for (int i = 0; i < attackersToPick; i++)
+            {
+                int index = (group.AttackerRotationIndex + i) % activeWolves.Count;
+                activeWolves[index].CurrentOrder = PackOrder.ChipAttack;
+            }
         }
 
         // Default everyone to circling the target
         for (int i = 0; i < activeWolves.Count; i++)
         {
+            if(activeWolves[i].CurrentOrder == PackOrder.ChipAttack) continue;
             activeWolves[i].CurrentOrder = PackOrder.CircleTarget;
         }
 
-        // Pick 'simultaneousAttackers' wolves starting at the current rotation index to lunge in
-        int attackersToPick = Mathf.Min(simultaneousAttackers, activeWolves.Count);
-        for (int i = 0; i < attackersToPick; i++)
-        {
-            int index = (group.AttackerRotationIndex + i) % activeWolves.Count;
-            activeWolves[index].CurrentOrder = PackOrder.ChipAttack;
-        }
+        
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using Game.AI.Perception;
+using Unity.VisualScripting;
 using UnityEngine;
 
 // How the wolf will react to its perception information.
@@ -27,6 +28,9 @@ public class WolfPerceptionBehaviour : PerceptionBehaviourBase
     // 
     private Func<Vector3> currentTargetMethod;
 
+    // use for threat evaluation
+    public Transform CurrentTargetSourse {get;private set;}
+
     public override void Initialize()
     {
         base.Initialize();
@@ -48,6 +52,7 @@ public class WolfPerceptionBehaviour : PerceptionBehaviourBase
         if(memory.TrackedTargetCount <= 0) 
         {
             if(HasCurrentTarget) HasCurrentTarget = false;
+            CurrentTargetSourse = null;
             return Vector3.zero; 
         }
         PerceptionMemoryRecord lowestThreat;
@@ -62,6 +67,7 @@ public class WolfPerceptionBehaviour : PerceptionBehaviourBase
         {
             lowestThreat = AIMemoryFunctions.GetLowestThreat(memory.Records);
         }
+        CurrentTargetSourse = lowestThreat.Source;
         if(!HasCurrentTarget) HasCurrentTarget = true;
         return lowestThreat.LastKnownPosition;
     }

@@ -5,5 +5,5 @@ using UnityEngine;
 public abstract class PackTacticsProfile : ScriptableObject
 {
     /// Called periodically by the Alpha to assign PackOrders to all members.
-    public abstract void EvaluateAndAssignOrders(PackGroup group);
+    public abstract void EvaluateAndAssignOrders(PackGroup group, float deltaTime);
 }

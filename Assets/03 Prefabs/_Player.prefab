@@ -124,7 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4038363772
+  GlobalObjectIdHash: 1289771948
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -398,7 +398,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkEntity
   ShowTopMostFoldoutHeaderGroup: 1
-  perceptionTarget: {fileID: 472689126720897959}
   baseHealth: 100
   baseThreat: 100
   shape: 0
@@ -410,7 +409,7 @@ MonoBehaviour:
   showThreatLabel: 1
   labelHeightOffset: 2
   labelFontSize: 30
-  CurrentTarget: {fileID: 0}
+  CurrentTarget: {x: 0, y: 0, z: 0}
 --- !u!143 &2770189871851831573
 CharacterController:
   m_ObjectHideFlags: 0
@@ -449,7 +448,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionTarget
   ShowTopMostFoldoutHeaderGroup: 1
-  targetId: 
   aimPoint: {fileID: 1517028070964653997}
 --- !u!114 &5481232154335304263
 MonoBehaviour:

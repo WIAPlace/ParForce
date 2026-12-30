@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0857b2a53377458ebec6c4b1179e3c5a, type: 3}
   m_Name: New Generator Scriptable
   m_EditorClassIdentifier: CrashKonijn.Goap.Runtime::CrashKonijn.Goap.Runtime.GeneratorScriptable
-  nameSpace: CrashKonijn.Goap.Wolf
+  nameSpace: CrashKonijn.Goap.Cursed
   scripts:
     goals:
     - <Name>k__BackingField: EliminateThreatGoal
@@ -36,11 +36,21 @@ MonoBehaviour:
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Goals/WanderGoal.cs
       <Id>k__BackingField: Wander-4a52b754-28d3-4680-86de-150fccb74267
     actions:
+    - <Name>k__BackingField: FleeAction
+      fullName: CrashKonijn.Goap.Wolf.FleeAction, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Actions/FleeAction.cs
+      <Id>k__BackingField: Flee-ff40bd6f-c7ef-4fc3-ad7c-8f9dc315baa3
     - <Name>k__BackingField: MeleeAttackAction
       fullName: CrashKonijn.Goap.Wolf.MeleeAttackAction, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Actions/MeleeAttackAction.cs
       <Id>k__BackingField: MeleeAttack-8507e1bb-7c49-45c5-85bc-cda69f9e0e96
+    - <Name>k__BackingField: PackWanderAction
+      fullName: CrashKonijn.Goap.Wolf.PackWanderAction, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/Actions/PackWanderAction.cs
+      <Id>k__BackingField: PackWander-8afb1639-dfa8-4840-a40b-33c4e8b9004c
     - <Name>k__BackingField: WanderAction
       fullName: CrashKonijn.Goap.Wolf.WanderAction, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
@@ -48,11 +58,6 @@ MonoBehaviour:
       <Id>k__BackingField: Wander-3f625934-0dc6-48f4-84a8-6632e7c5ee74
     worldSensors: []
     worldKeys:
-    - <Name>k__BackingField: AllyCount
-      fullName: CrashKonijn.Goap.Wolf.AllyCount, Assembly-CSharp, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
-      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/AllyCount.cs
-      <Id>k__BackingField: AllyCount-7f0936a0-cf47-4c2d-a4e0-22f12716015a
     - <Name>k__BackingField: AssignedOrderKey
       fullName: CrashKonijn.Goap.Wolf.AssignedOrderKey, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
@@ -63,11 +68,6 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/CanSeePrey.cs
       <Id>k__BackingField: CanSeePrey-db2fae9b-c013-46ed-b700-f2363b5b575a
-    - <Name>k__BackingField: HasPackLeaderKey
-      fullName: CrashKonijn.Goap.Wolf.HasPackLeaderKey, Assembly-CSharp, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
-      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/HasPackLeaderKey.cs
-      <Id>k__BackingField: HasPackLeaderKey-a6e5c3ee-cad7-4614-bb33-93caa0a7b018
     - <Name>k__BackingField: HasScentTrail
       fullName: CrashKonijn.Goap.Wolf.HasScentTrail, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
@@ -83,16 +83,41 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/Nothing.cs
       <Id>k__BackingField: Nothing-af3b8958-d14b-4aa5-aa83-0840706e89e9
+    - <Name>k__BackingField: AllyCount
+      fullName: CrashKonijn.Goap.Wolf.AllyCount, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/Pack/AllyCount.cs
+      <Id>k__BackingField: AllyCount-7f0936a0-cf47-4c2d-a4e0-22f12716015a
+    - <Name>k__BackingField: InPackKey
+      fullName: CrashKonijn.Goap.Wolf.InPackKey, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/Pack/InPackKey.cs
+      <Id>k__BackingField: InPackKey-ba3068f6-f5a2-4db9-8788-3042e5c41ba3
+    - <Name>k__BackingField: IsPackLeaderKey
+      fullName: CrashKonijn.Goap.Wolf.IsPackLeaderKey, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/Pack/IsPackLeaderKey.cs
+      <Id>k__BackingField: IsPackLeaderKey-546a0191-a23a-43bd-8669-8e4cf2e9c999
     - <Name>k__BackingField: TargetEliminatedKey
       fullName: CrashKonijn.Goap.Wolf.TargetEliminatedKey, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/TargetEliminatedKey.cs
       <Id>k__BackingField: TargetEliminatedKey-70c329a2-780c-4a33-80d5-adb1f5269a91
+    - <Name>k__BackingField: TargetsThreat
+      fullName: CrashKonijn.Goap.Wolf.TargetsThreat, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/TargetsThreat.cs
+      <Id>k__BackingField: TargetsThreat-0fd0b20c-0b0c-4a8c-9a7e-84d4cb373d6e
     - <Name>k__BackingField: Threat
       fullName: CrashKonijn.Goap.Wolf.Threat, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
         PublicKeyToken=null
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/Threat.cs
       <Id>k__BackingField: CurrentThreat-07017b10-ce4c-4fb1-982d-063cd7166e8e
+    - <Name>k__BackingField: Vunerability
+      fullName: CrashKonijn.Goap.Wolf.Vunerability, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/WorldKeys/Vunerability.cs
+      <Id>k__BackingField: Vunerability-b71c6b42-04f5-4087-87f9-62280a813e72
     targetSensors: []
     targetKeys:
     - <Name>k__BackingField: AllayRallyTarget
@@ -105,6 +130,11 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null
       <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/TargetKeys/CurrentPreyTarget.cs
       <Id>k__BackingField: CurrentPreyTarget-22ca3e9a-710f-4595-932f-a3a92aeb15cc
+    - <Name>k__BackingField: FleeTargetKey
+      fullName: CrashKonijn.Goap.Wolf.FleeTargetKey, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      <Path>k__BackingField: Assets/02 Scripts/AI/GOAP/TargetKeys/FleeTargetKey.cs
+      <Id>k__BackingField: FleeTargetKey-b66dc9b8-b226-4958-911c-32b9a535eaa2
     - <Name>k__BackingField: PackCombatTargetKey
       fullName: CrashKonijn.Goap.Wolf.PackCombatTargetKey, Assembly-CSharp, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null

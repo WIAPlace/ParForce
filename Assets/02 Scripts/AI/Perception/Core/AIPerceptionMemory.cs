@@ -17,13 +17,15 @@ namespace Game.AI.Perception
 
         private readonly Dictionary<int, PerceptionMemoryRecord> recordsByKey =
             new Dictionary<int, PerceptionMemoryRecord>();
-        private readonly List<PerceptionMemoryRecord> records = new List<PerceptionMemoryRecord>();
+        private readonly List<PerceptionMemoryRecord> records = new List<PerceptionMemoryRecord>(); // short term memory.
+        private readonly List<LongTermMemoryRecord> longTermRecords = new List<LongTermMemoryRecord>(); // long term, these dont expire
         private readonly List<IPerceptionObservationSource> observationSources =
             new List<IPerceptionObservationSource>();
         private bool initialized;
 
         public PerceptionMemorySettings Settings => settings;
         public IReadOnlyList<PerceptionMemoryRecord> Records => records;
+        public IReadOnlyList<LongTermMemoryRecord> LongTermRecords => longTermRecords; 
         public int TrackedTargetCount => records.Count;
         public int CurrentlyDetectedCount
         {

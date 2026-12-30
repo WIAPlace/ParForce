@@ -11,7 +11,8 @@ public class PackTacticsCapabilityFactory : CapabilityFactoryBase
         
         // High-level Goal
         builder.AddGoal<EliminateThreatGoal>()
-            .AddCondition<TargetEliminatedKey>(Comparison.GreaterThanOrEqual, 1);
+            .AddCondition<TargetEliminatedKey>(Comparison.GreaterThanOrEqual, 1)
+            .AddCondition<Threat>(Comparison.GreaterThan,100); // their own threat.
 
         // Register the Local World Sensor
         builder.AddWorldSensor<AssignedOrderSensor>()
@@ -35,7 +36,7 @@ public class PackTacticsCapabilityFactory : CapabilityFactoryBase
             .AddCondition<AssignedOrderKey>(Comparison.GreaterThanOrEqual, (int)PackOrder.CircleTarget)
             .AddCondition<AssignedOrderKey>(Comparison.SmallerThanOrEqual, (int)PackOrder.CircleTarget)
             .AddEffect<TargetEliminatedKey>(EffectType.Increase)
-            .SetBaseCost(1);
+            .SetBaseCost(2);
 
         // Action that checks: AssignedOrderKey == (int)PackOrder.ChipAttack
         builder.AddAction<ChipAttackAction>()
@@ -44,8 +45,9 @@ public class PackTacticsCapabilityFactory : CapabilityFactoryBase
             .SetMoveMode(CrashKonijn.Agent.Core.ActionMoveMode.MoveBeforePerforming)
             .AddCondition<AssignedOrderKey>(Comparison.GreaterThanOrEqual, (int)PackOrder.ChipAttack)
             .AddCondition<AssignedOrderKey>(Comparison.SmallerThanOrEqual, (int)PackOrder.ChipAttack)
+            .AddCondition<Threat>(Comparison.GreaterThanOrEqual,100)
             .AddEffect<TargetEliminatedKey>(EffectType.Increase)
-            .SetBaseCost(1);
+            .SetBaseCost(3);
         
         // Action that checks : AssignedOrderKey == (int)PackOrder.AllOutAttack
         builder.AddAction<AllOutAttackAction>()
@@ -55,7 +57,7 @@ public class PackTacticsCapabilityFactory : CapabilityFactoryBase
             .AddCondition<AssignedOrderKey>(Comparison.GreaterThanOrEqual, (int)PackOrder.AllOutAttack)
             .AddCondition<AssignedOrderKey>(Comparison.SmallerThanOrEqual, (int)PackOrder.AllOutAttack)
             .AddEffect<TargetEliminatedKey>(EffectType.Increase)
-            .SetBaseCost(1);
+            .SetBaseCost(3);
 
         // Compatibility with wander action, but for packs
         // will probably wanna make a custom sensor for this action, for now they will jsut follow the leader.

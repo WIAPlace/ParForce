@@ -12,6 +12,7 @@ public class WolfAgentTypeConfigFactory : AgentTypeFactoryBase
         builder.AddCapability<WanderCapability>();
         builder.AddCapability<KillPlayerCapabilityFactory>();
         builder.AddCapability<PackTacticsCapabilityFactory>();
+        builder.AddCapability<SelfPreservationCapabilityFactory>();
 
         return builder.Build();
     }

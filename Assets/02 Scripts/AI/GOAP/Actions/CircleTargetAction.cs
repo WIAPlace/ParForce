@@ -44,7 +44,7 @@ public class CircleTargetAction : GoapActionBase<CircleTargetAction.Data, Circle
         }
 
         // 4. Return Continue so the action never prematurely completes while orbiting
-        return ActionRunState.Continue;
+        return ActionRunState.ContinueOrResolve; 
     }
 
     public override void Stop(IMonoAgent agent, Data data)

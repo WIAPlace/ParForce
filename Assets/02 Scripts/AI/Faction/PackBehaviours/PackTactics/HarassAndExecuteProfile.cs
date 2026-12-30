@@ -84,7 +84,5 @@ public class HarassAndExecuteProfile : PackTacticsProfile
             if(activeWolves[i].CurrentOrder == PackOrder.ChipAttack) continue;
             activeWolves[i].CurrentOrder = PackOrder.CircleTarget;
         }
-
-        
     }
 }

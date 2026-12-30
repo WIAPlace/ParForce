@@ -24,8 +24,6 @@ public class KillPlayerCapabilityFactory : CapabilityFactoryBase, IInjectable
         builder.AddTargetSensor<PlayerTargetSensor>()
             .SetTarget<PlayerTarget>();
 
-        builder.AddMultiSensor<ThreatMultisensor>();
-
         return builder.Build(); // build
     }
 

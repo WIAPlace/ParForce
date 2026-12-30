@@ -6,6 +6,7 @@ public class PackGroup
 {
     public List<PackMember> Members { get; private set; } = new List<PackMember>();
     public Transform CurrentTarget { get; set; }
+    public Vector3 targetsLastPosition;
 
     private PackTacticsProfile tacticsProfile;
     private float evaluationTimer;
@@ -13,6 +14,8 @@ public class PackGroup
 
     public float ChipAttackTimer { get; set; }
     public int AttackerRotationIndex { get; set; }
+    public GroupAction currentGroupAction{get;set;} = GroupAction.Wander;
+
 
     public PackMember Leader => Members
         .Where(m => m != null && m.gameObject.activeInHierarchy)
@@ -67,5 +70,13 @@ public class PackGroup
     {
         evaluationTimer = 0f;
     }
+}
+
+public enum GroupAction
+{
+    Wander = 0,
+    Investigate = 1,
+    Stalk = 2,
+    Chase = 3
 }
 

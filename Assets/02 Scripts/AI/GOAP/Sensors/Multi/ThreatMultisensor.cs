@@ -11,7 +11,10 @@ public class ThreatMultisensor : MultiSensorBase
 
     public ThreatMultisensor() 
     {
-        AddLocalWorldSensor<Threat>((agent,refs)=>(int)refs.GetCachedComponent<EntityData>().CurrentThreat);
+        AddLocalWorldSensor<Threat>((agent,refs)=>{
+            return (int)refs.GetCachedComponent<NetworkEntity>().Data.CurrentThreat;
+            }, SensorTimer.Always
+            );
         AddLocalWorldSensor<TargetsThreat>((agent, refs) =>
         {
             var targetEntity = refs.GetCachedComponent<WolfPerceptionBehaviour>().CurrentTargetSourse;

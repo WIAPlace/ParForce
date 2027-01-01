@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace HSM {
@@ -6,6 +7,9 @@ namespace HSM {
         public readonly Walk Walk;
         public readonly Run Run;
         public readonly MovingCrouch MovingCrouch;
+
+        float timer = 0;
+        float maxTime = 30f;
 
         public Move(StateMachine m, State parent, PlayerContext ctx) : base(m, parent) {
             this.ctx = ctx;
@@ -29,6 +33,7 @@ namespace HSM {
         {
             //ctx.moveAnimState = MoveState.Move;
             ctx.nas.UpdateMoveStateServerRpc(MoveState.Move);
+            ctx.emitter.Emit();
             //ctx.psd.UpdateVisualState(MoveState.Move);
         }
         protected override void OnExit()
@@ -61,7 +66,12 @@ namespace HSM {
             ctx.velocity.x = targetx;
             ctx.velocity.z = targetz;
 
-
+            timer+=rateOfChange*deltaTime;
+            if (timer >= maxTime)
+            {
+                ctx.emitter.Emit();
+                timer=0;
+            }
             
         }
     }

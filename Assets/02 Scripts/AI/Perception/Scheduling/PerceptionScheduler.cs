@@ -20,6 +20,7 @@ namespace Game.AI.Perception
         public void Unregister(IAIPerceptionSensor sensor)
         { if (sensor == null) return; for (int i=tasks.Count-1;i>=0;i--) if (ReferenceEquals(tasks[i].Sensor,sensor)) tasks.RemoveAt(i); }
         public void Clear() { tasks.Clear(); due.Clear(); }
+
         public int ProcessFrame(double now, int maxTasksPerFrame, float budgetMilliseconds, Action<IAIPerceptionSensor> execute)
         {
             LastProcessedTaskCount = 0; if (execute == null || maxTasksPerFrame <= 0) return 0;
@@ -42,14 +43,17 @@ namespace Game.AI.Perception
             LastFrameMilliseconds = (Time.realtimeSinceStartup - start) * 1000f;
             return LastProcessedTaskCount;
         }
+
         private static int CompareTasks(PerceptionTask a, PerceptionTask b)
         {
             int priority=a.Sensor.Priority.CompareTo(b.Sensor.Priority); if(priority!=0)return priority;
             int time=a.NextExecutionTime.CompareTo(b.NextExecutionTime); if(time!=0)return time;
             return a.RegistrationOrder.CompareTo(b.RegistrationOrder);
         }
+        
         private bool Contains(IAIPerceptionSensor sensor)
         { for(int i=0;i<tasks.Count;i++) if(ReferenceEquals(tasks[i].Sensor,sensor)) return true; return false; }
+
         private static bool IsUnityObjectAlive(IAIPerceptionSensor sensor) => !(sensor is UnityEngine.Object unityObject) || unityObject != null;
     }
 }

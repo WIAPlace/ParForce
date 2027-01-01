@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeterministicJitteredDonutGenerator
   cellSize: 0.8
   innerRadius: 0
-  outerRadius: 10
+  outerRadius: 20
   jitterStrength: 0.9
   worldSeed: 0
   projectToNavMesh: 1

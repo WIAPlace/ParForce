@@ -23,6 +23,7 @@ public abstract class PerceptionBehaviourBase : MonoBehaviour
     [HideInInspector] public int EnemiesInView;
 
     protected float timer = 0;
+    public bool IsHidden = false; // Temp for testing, should be placed somewhere else, or replaced with a check for who percives them.
 
     public Vector3 CurrentTargetPosition => currentTargetPosition;
 

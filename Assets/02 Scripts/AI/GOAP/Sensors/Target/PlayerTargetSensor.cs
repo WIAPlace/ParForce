@@ -20,7 +20,7 @@ public class PlayerTargetSensor : LocalTargetSensorBase, IInjectable
     {
         if(existingTarget is DynamicPositionTarget) return existingTarget;
 
-        var data = references.GetCachedComponent<WolfPerceptionBehaviour>();
+        var data = references.GetCachedComponent<PerceptionBehaviourBase>();
         return new DynamicPositionTarget(()=>data.CurrentTargetPosition);
     }
 

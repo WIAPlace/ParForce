@@ -16,14 +16,19 @@ namespace EQS.Tests {
 
         #endregion
 
-        public override float Evaluate(in QueryPoint point, in EQSContext context) {
+        public override float Evaluate(in QueryPoint point, in EQSContext context)
+        {
+           
             Vector3 origin = fromPointToTarget ? point.Position : context.QuerierPosition;
+            origin.y = context.Querier.position.y;
             Vector3 toTarget = context.TargetPosition - origin;
             float dist = toTarget.magnitude;
             if (dist < 0.001f) return 1f;
             bool hasLos = !Physics.Raycast(origin, toTarget.normalized, dist, blockLayers);
             bool pass = requireLos ? hasLos : !hasLos;
             return pass ? 1f : 0f;
+            
+
         }
     }
 }

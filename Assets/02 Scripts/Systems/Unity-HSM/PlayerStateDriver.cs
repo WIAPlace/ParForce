@@ -12,6 +12,7 @@ using Animancer;
 using Animancer.Editor;
 using Systems.Inventory.Architecture.Networking;
 using Systems.Inventory.Architecture;
+using Game.AI.Perception;
 //using UnityUtils;
 
 namespace HSM {
@@ -59,6 +60,10 @@ namespace HSM {
             ctx.controller = cc;
             ctx.body = body; 
             
+            // Testing
+            ctx.emitter = GetComponent<AIStimulusEmitter>();
+
+
             // fallback: create a groundCheck just below the collider's bounds
             if (groundCheck == null) {
                 var col = GetComponent<Collider>();
@@ -452,6 +457,7 @@ namespace HSM {
         public Material mat;
         public SkinnedMeshRenderer skin;
         public NetworkAnimSync nas;
+        public AIStimulusEmitter emitter;
 
 
         [Header("Held Item Refrences")]

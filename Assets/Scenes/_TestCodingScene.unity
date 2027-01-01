@@ -6443,7 +6443,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIStimulusManager
   spatialCellSize: 12
-  logEmissions: 1
+  logEmissions: 0
 --- !u!114 &1618207321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7531,6 +7531,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: CrashKonijn.Goap.Runtime::CrashKonijn.Goap.Runtime.GoapBehaviour
   configInitializer: {fileID: 1972248140}
   agentTypeConfigFactories:
+  - {fileID: 2072970531}
   - {fileID: 1002080573}
 --- !u!114 &1972248137
 MonoBehaviour:
@@ -7558,6 +7559,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1002080572}
+  - {fileID: 2072970532}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1972248139
@@ -7573,6 +7575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoapInjector
   attackConfig: {fileID: 11400000, guid: 7eb9b121abd63cd48af68fa2da03a173, type: 2}
+  CloseCoverAsset: {fileID: 11400000, guid: 5427e43651390864e982cb5f509d7f67, type: 2}
 --- !u!114 &1972248140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7626,7 +7629,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NetworkGoapRunner
   ShowTopMostFoldoutHeaderGroup: 1
   goapBehaviour: {fileID: 1972248136}
-  goapController: {fileID: 1972248141}
+  goapController: {fileID: 1972248137}
 --- !u!1 &2022107825
 GameObject:
   m_ObjectHideFlags: 0
@@ -7701,6 +7704,50 @@ Transform:
   - {fileID: 460223100113690837}
   - {fileID: 1105977491}
   m_Father: {fileID: 945775919}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2072970530
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2072970532}
+  - component: {fileID: 2072970531}
+  m_Layer: 0
+  m_Name: CursedConfigFactory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2072970531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072970530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8ce5dacf0446a45b93b2ec1365142d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CursedAgentTypeConfigFactory
+--- !u!4 &2072970532
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072970530}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1972248138}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &2079034423 stripped
 Transform:
@@ -8026,7 +8073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2641757081560535109, guid: 298c7783687139846b17d8289c72502a, type: 3}
       propertyPath: m_InScenePlacedDisabledByDefault
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2641757081560535109, guid: 298c7783687139846b17d8289c72502a, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -8092,7 +8139,7 @@ PrefabInstance:
       objectReference: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
     - target: {fileID: 9011661976060050429, guid: 1fb668d836879274b9a71ba2b8647276, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.75
+      value: -4.64
       objectReference: {fileID: 0}
     - target: {fileID: 9011661976060050429, guid: 1fb668d836879274b9a71ba2b8647276, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8100,7 +8147,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9011661976060050429, guid: 1fb668d836879274b9a71ba2b8647276, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.96
+      value: -5.44
       objectReference: {fileID: 0}
     - target: {fileID: 9011661976060050429, guid: 1fb668d836879274b9a71ba2b8647276, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8137,7 +8184,13 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1266133087256524385, guid: 1fb668d836879274b9a71ba2b8647276, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 5680015849477455412}
+    - targetCorrespondingSourceObject: {fileID: 1266133087256524385, guid: 1fb668d836879274b9a71ba2b8647276, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 5680015849477455411}
+    - targetCorrespondingSourceObject: {fileID: 1266133087256524385, guid: 1fb668d836879274b9a71ba2b8647276, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5680015849477455433}
   m_SourcePrefab: {fileID: 100100000, guid: 1fb668d836879274b9a71ba2b8647276, type: 3}
 --- !u!4 &5680015849477455409 stripped
 Transform:
@@ -8165,6 +8218,39 @@ MonoBehaviour:
   target: {fileID: 0}
   RunEveryFrame: 0
   drawGizmos: 0
+--- !u!114 &5680015849477455412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5680015849477455410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63cec8ac4c053e14b89159deed1ca924, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CursedPerceptionBehaviour
+  HasCurrentTarget: 0
+  HasSight: 0
+  EnemiesInView: 0
+  IsHidden: 0
+--- !u!114 &5680015849477455433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5680015849477455410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05fefc1a282fe544abab2c260d89980e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CursedBrain
+  ShowTopMostFoldoutHeaderGroup: 1
+  TestObstructionMask:
+    serializedVersion: 2
+    m_Bits: 65
+  movementThreshold: 0.5
 --- !u!1001 &9025626602437698123
 PrefabInstance:
   m_ObjectHideFlags: 0

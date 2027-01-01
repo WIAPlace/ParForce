@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 5481232154335304263}
   - component: {fileID: 6291942668203524710}
   - component: {fileID: 683653528216172153}
+  - component: {fileID: 7078024551969426791}
   m_Layer: 10
   m_Name: _Player
   m_TagString: Untagged
@@ -124,7 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1289771948
+  GlobalObjectIdHash: 4038363772
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -237,6 +238,7 @@ MonoBehaviour:
     mat: {fileID: 2100000, guid: 8daa5d36d7c801140bc77aa0931213a3, type: 2}
     skin: {fileID: 1394430976865831552}
     nas: {fileID: 5740251093585052476}
+    emitter: {fileID: 0}
     equipmentManager: {fileID: 2480282691316513251}
     sync: {fileID: 4727947373813138639}
     psd: {fileID: 0}
@@ -449,6 +451,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionTarget
   ShowTopMostFoldoutHeaderGroup: 1
   aimPoint: {fileID: 1517028070964653997}
+  observers: []
 --- !u!114 &5481232154335304263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -456,12 +459,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4199087127087472185}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e8e9f1eb0324ce5a73b274a5d4bb19a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIStimulusEmitter
-  profile: {fileID: 0}
+  profile: {fileID: 11400000, guid: 76552acbceaa4c24590d2deea0574b84, type: 2}
   emissionPoint: {fileID: 1517028070964653997}
   faction: {fileID: 683653528216172153}
 --- !u!114 &6291942668203524710
@@ -497,6 +500,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIFaction
   identity: {fileID: 11400000, guid: 72f6deb238c0b854e92e1de666a82a35, type: 2}
+--- !u!114 &7078024551969426791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4199087127087472185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f72a1db495cb242ae480b65a600cc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSightSensor
+  ShowTopMostFoldoutHeaderGroup: 1
+  eyePoint: {fileID: 792851641943504789}
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 9216
+  blockLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  viewRange: 30
+  viewFOV: 100
 --- !u!1 &7918417410210819000
 GameObject:
   m_ObjectHideFlags: 0

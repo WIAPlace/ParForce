@@ -158,6 +158,16 @@ namespace Game.AI.Perception
             {
                 PerceptionMemoryRecord record = records[i];
                 record.Tick(now, deltaTime, activeSettings);
+
+                // Update for if a target is currently beeing observed or not.
+                if(record.LatestPerceptionType == PerceptionType.Sight)
+                {
+                    AIPerceptionTarget perTarget = AIPerceptionManager.Instance.GetTarget(record.Source.gameObject);
+
+                    if(record.CurrentlyDetected)perTarget.AddObserver(transform);
+                    else perTarget.RemoveObserver(transform);
+                }
+
                 if (record.Age > activeSettings.memoryDuration)
                 {
                     recordsByKey.Remove(record.SourceKey);

@@ -43,7 +43,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   obstructionLayers:
     serializedVersion: 2
-    m_Bits: 2167
+    m_Bits: 0
   obstructedSoundMultiplier: 0.25
   triggerInteraction: 1
   drawDebug: 1

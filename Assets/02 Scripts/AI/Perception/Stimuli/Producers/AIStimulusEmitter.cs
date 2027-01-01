@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.AI.Perception
 {
-    /// <summary>Optional reusable component for publishing configured stimuli.</summary>
+    /// <summary reusable component for publishing configured stimuli.</summary>
     [DisallowMultipleComponent]
     public sealed class AIStimulusEmitter : MonoBehaviour
     {

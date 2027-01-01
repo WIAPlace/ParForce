@@ -80,6 +80,7 @@ namespace Game.AI.Perception
                 }
             }
             currentlyDetected = active;
+
             confidence = Mathf.Clamp01(confidence - settings.confidenceDecayPerSecond * deltaTime);
             suspicion = Mathf.Clamp01(suspicion - settings.suspicionDecayPerSecond * deltaTime);
             awareness = ResolveAwareness(confidence, suspicion, settings);

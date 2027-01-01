@@ -70,6 +70,11 @@ namespace EQS {
         /// </summary>
         public EQSRunResult RunQuery(EnvironmentQueryAsset asset, Transform targetOverride = null) {
             EQSContext ctx = EQSContext.From(transform, targetOverride != null ? targetOverride : target);
+
+            // Debug Updater;
+            query = asset;
+            if(targetOverride!=null)target = targetOverride; // for debugging purposes
+            
             return asset != null ? asset.Run(ctx) : EQSRunResult.Failure();
         }
 
@@ -85,8 +90,8 @@ namespace EQS {
 #if UNITY_EDITOR
         const float NormalGizmoLength = 3f;
 
-        //void OnDrawGizmosSelected() {
-        void OnDrawGizmos() { // testing for the moment
+        void OnDrawGizmosSelected() {
+        //void OnDrawGizmos() { // testing for the moment
             if (!drawGizmos || !Application.isPlaying || query == null) return;
             if (lastResult.AllCandidates == null) return;
 

@@ -7,6 +7,7 @@ using UnityEngine;
 
 public class CursedPerceptionBehaviour : PerceptionBehaviourBase
 {
+    
     public override void Initialize()
     {
         base.Initialize();
@@ -32,6 +33,7 @@ public class CursedPerceptionBehaviour : PerceptionBehaviourBase
             return Vector3.zero; 
         }
         PerceptionMemoryRecord lowestThreat;
+        /*
         // prioratize sight over all else
         AIMemoryFunctions.GetAllOfSense(memory.Records,cachedRecordsA,PerceptionType.Sight);
         if(cachedRecordsA.Count>0)
@@ -41,8 +43,9 @@ public class CursedPerceptionBehaviour : PerceptionBehaviourBase
         }
         else
         {
-            lowestThreat = AIMemoryFunctions.GetLowestThreat(memory.Records);
-        }
+        */
+        lowestThreat = AIMemoryFunctions.GetLowestThreat(memory.Records);
+        //}
         CurrentTargetSourse = lowestThreat.Source;
         if(!HasCurrentTarget) HasCurrentTarget = true;
         return lowestThreat.LastKnownPosition;
@@ -74,6 +77,5 @@ public class CursedPerceptionBehaviour : PerceptionBehaviourBase
         // set the prey position to the targetposition
         CheckForEnemiesInView();
         currentTargetPosition = currentTargetMethod();
-
     }
 }

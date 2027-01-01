@@ -9,9 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27bd40e8bc8305543a5f1a5ed27e35ce, type: 3}
-  m_Name: Test_Grid
-  m_EditorClassIdentifier: Assembly-CSharp::EQS.Generators.GridGenerator
-  size: 20
-  divisions: 26
-  noise: 0
+  m_Script: {fileID: 11500000, guid: 6966051f73f2f00469939544d1d68be0, type: 3}
+  m_Name: Gen_NavMesh
+  m_EditorClassIdentifier: Assembly-CSharp::EQS.Generators.NavMeshSampleGenerator
+  radius: 20
+  sampleCount: 80
+  maxSampleDistance: 5
+  areaMask: -1

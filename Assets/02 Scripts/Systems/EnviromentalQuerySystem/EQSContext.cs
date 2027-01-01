@@ -21,6 +21,18 @@ namespace EQS {
             return ctx;
         }
 
+        // Overload that takes Vector 3 instead of target, with target as a fallback, and in case of needing it.
+        public static EQSContext From(Transform querier, Vector3 targetPosition, Transform target = null) {
+            EQSContext ctx = new EQSContext {
+                Querier = querier,
+                QuerierPosition = querier != null ? querier.position : Vector3.zero,
+                Target = target,
+                TargetPosition = targetPosition
+            };
+
+            return ctx;
+        }
+
         public void Refresh() {
             if (Querier != null) QuerierPosition = Querier.position;
             if (Target != null) TargetPosition = Target.position;

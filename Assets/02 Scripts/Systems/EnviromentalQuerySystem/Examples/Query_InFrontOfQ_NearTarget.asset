@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4336e585c57fdc49baa130a09c9fa90, type: 3}
+  m_Name: Query_InFrontOfQ_NearTarget
+  m_EditorClassIdentifier: Assembly-CSharp::EQS.EnvironmentQueryAsset
+  generator: {fileID: 11400000, guid: c7c8e36c7bdea4540988e9900eade2ea, type: 2}
+  tests:
+  - {fileID: 11400000, guid: c7922934e0248a44e8098fccb36ae078, type: 2}
+  - {fileID: 11400000, guid: 5fbd6e32cc56db7499db6a46a3849bb5, type: 2}
+  agentStrategy: 0
+  waitDuration: 1
+  runOnce: 0

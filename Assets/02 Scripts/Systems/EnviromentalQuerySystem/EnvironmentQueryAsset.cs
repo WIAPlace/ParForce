@@ -4,13 +4,14 @@ using UnityEngine;
 namespace EQS {
     public enum AgentStrategy {
         Continuous,
-        OnArrival
+        OnArrival,
+        Interval
     }
 
     /// <summary>
     /// Asset definition of an environment query: one generator, multiple tests, and optional agent strategy (how the runner/agent use this query).
     /// </summary>
-    [CreateAssetMenu(menuName = "EQS/Query", fileName = "EQS_Query")]
+    [CreateAssetMenu(menuName = "EQS/Query", fileName = "Query_")]
     public class EnvironmentQueryAsset : ScriptableObject {
         #region Fields
 
@@ -23,10 +24,10 @@ namespace EQS {
         [Header("Agent strategy")]
         [SerializeField]
         [Tooltip(
-            "Continuous: re-evaluate every frame, switch only if better. OnArrival: re-query after reaching each point + wait.")]
+            "Continuous: re-evaluate every frame, switch only if better. OnArrival: re-query after reaching each point + wait. Interval: re-evaluate every (waitDuration) seconds.")]
         AgentStrategy agentStrategy = AgentStrategy.Continuous;
 
-        [SerializeField] [Tooltip("For OnArrival: seconds to wait at destination before choosing next point.")]
+        [SerializeField] [Tooltip("For OnArrival: seconds to wait at destination before choosing next point. For Interval: re-evaluation timer")]
         float waitDuration = 1f;
 
         [SerializeField] [Tooltip("For Continuous: run query once and stick to that point (e.g. Find Cover).")]

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace EQS.Tests {
-    [CreateAssetMenu(menuName = "EQS/Tests/Overlap", fileName = "EQS_Overlap")]
+    [CreateAssetMenu(menuName = "EQS/Tests/Overlap", fileName = "Test_Overlap")]
     public class OverlapTest : EQSTestBase {
         #region Fields
 

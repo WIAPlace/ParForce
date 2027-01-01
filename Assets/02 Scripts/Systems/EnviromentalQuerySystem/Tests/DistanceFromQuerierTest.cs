@@ -1,7 +1,8 @@
+using System;
 using UnityEngine;
 
 namespace EQS.Tests {
-    [CreateAssetMenu(menuName = "EQS/Tests/Distance From Querier", fileName = "EQS_DistanceFromQuerier")]
+    [CreateAssetMenu(menuName = "EQS/Tests/Distance From Querier", fileName = "Test_DistanceFromQuerier")]
     public class DistanceFromQuerierTest : EQSTestBase {
         #region Fields
 
@@ -14,7 +15,7 @@ namespace EQS.Tests {
         #endregion
 
         public override float Evaluate(in QueryPoint point, in EQSContext context) {
-            float dist = Vector3.Distance(context.QuerierPosition, point.Position);
+            float dist = Vector3.Distance(context.QuerierPosition, point.Position); 
             float diff = Mathf.Abs(dist - idealDistance);
             if (diff <= tolerance) return 1f;
             return Mathf.Clamp01(1f - (diff - tolerance) / (tolerance * 2f));

@@ -9,8 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f094b171837db9a4dbe56e7863bf14e3, type: 3}
-  m_Name: EQS_Circle
-  m_EditorClassIdentifier: Assembly-CSharp::EQS.Generators.CircleGenerator
-  radius: 20
-  pointCount: 50
+  m_Script: {fileID: 11500000, guid: 36f439384ba278a47933cb5f7b425787, type: 3}
+  m_Name: Test_ExactDistanceFromTarget
+  m_EditorClassIdentifier: Assembly-CSharp::ExactDistanceFromTargetTest
+  idealDistance: 6.41
+  tolerance: 0.3

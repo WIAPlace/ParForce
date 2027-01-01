@@ -32,6 +32,7 @@ GameObject:
   - component: {fileID: 715253275703709756}
   - component: {fileID: 5533509865744370571}
   - component: {fileID: 5308139058566900328}
+  - component: {fileID: 3558018430638136413}
   m_Layer: 13
   m_Name: TestAgent
   m_TagString: Untagged
@@ -510,3 +511,18 @@ MonoBehaviour:
   hierarchyRank: 10
   defaultTacticsProfile: {fileID: 11400000, guid: 2e10ec3d59273534892b37945a033c92, type: 2}
   orderInterpreter: {fileID: 11400000, guid: ee16f2ce6d712f34384aa0bd443d2dea, type: 2}
+--- !u!114 &3558018430638136413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8303397302740022548}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae0d09dd1ca197546825a97a739b2c6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EQS.EnvironmentQueryRunner
+  query: {fileID: 11400000, guid: 5427e43651390864e982cb5f509d7f67, type: 2}
+  target: {fileID: 0}
+  drawGizmos: 1

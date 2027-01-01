@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace EQS.Tests {
-    [CreateAssetMenu(menuName = "EQS/Tests/Distance To Target", fileName = "EQS_DistanceToTarget")]
+    [CreateAssetMenu(menuName = "EQS/Tests/Distance To Target", fileName = "Test_DistanceToTarget")]
     public class DistanceToTargetTest : EQSTestBase {
         #region Fields
 

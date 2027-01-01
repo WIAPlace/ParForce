@@ -13,13 +13,16 @@ namespace EQS {
         [SerializeField] [Tooltip("Optional. If set, context target is updated from this.")]
         Transform target;
 
-        public bool RunEveryFrame { get; set; } = true;
+        public bool RunEveryFrame = true;
 
         [SerializeField] [Tooltip("Draw best (green) and candidates (blue/red) when selected and playing.")]
         bool drawGizmos = true;
 
         EQSContext context;
         EQSRunResult lastResult;
+        EQSRunResult currentResult;
+
+        private float timer=0;
 
         #endregion
 
@@ -30,14 +33,27 @@ namespace EQS {
 
         protected void Start() {
             if (query != null) {
-                RunEveryFrame = query.Strategy == AgentStrategy.Continuous && !query.RunOnce;
+                RunEveryFrame = (query.Strategy != AgentStrategy.OnArrival) && !query.RunOnce;
                 if (!RunEveryFrame) RunQuery();
             }
 
         }
 
         protected void Update() {
-            if (RunEveryFrame && query != null) RunQuery();
+            if (RunEveryFrame && query != null) 
+            {
+                if(query.Strategy==AgentStrategy.Interval && timer < query.WaitDuration)
+                {
+                    timer+=Time.deltaTime;
+                    return;
+                }
+                else if(timer>=query.WaitDuration)
+                {
+                    timer = 0;
+                }
+                RunQuery();
+                
+            }
         }
 
         /// <summary>
@@ -57,10 +73,20 @@ namespace EQS {
             return asset != null ? asset.Run(ctx) : EQSRunResult.Failure();
         }
 
+        /// <summary>
+        /// Run a specific query with Vector3 Override, option of target override as well.
+        /// Used for sensory positions with transform as a fallback.
+        /// </summary>
+        public EQSRunResult RunQuery(EnvironmentQueryAsset asset, Vector3 knownPosition, Transform targetOverride = null) {
+            EQSContext ctx = EQSContext.From(transform, knownPosition, targetOverride);
+            return asset != null ? asset.Run(ctx) : EQSRunResult.Failure();
+        }
+
 #if UNITY_EDITOR
         const float NormalGizmoLength = 3f;
 
-        void OnDrawGizmosSelected() {
+        //void OnDrawGizmosSelected() {
+        void OnDrawGizmos() { // testing for the moment
             if (!drawGizmos || !Application.isPlaying || query == null) return;
             if (lastResult.AllCandidates == null) return;
 

@@ -7,30 +7,6 @@ using UnityEngine;
 
 public class CursedPerceptionBehaviour : PerceptionBehaviourBase
 {
-    private List<PerceptionMemoryRecord> cachedRecordsA = new List<PerceptionMemoryRecord>(20);
-    private List<PerceptionMemoryRecord> cachedRecordsB = new List<PerceptionMemoryRecord>(20);
-
-    //[SerializeField] private AIFaction faction;
-
-    private Vector3 currentTargetPosition;
-    
-    [HideInInspector] public bool HasCurrentTarget;
-    [HideInInspector] public bool HasSight; // if has sigt of a prey target.
-    [HideInInspector] public int EnemiesInView;
-
-    private float timer = 0;
-
-    public Vector3 CurrentTargetPosition => currentTargetPosition;
-
-    // reusable func variable to check what we are tracking.
-    // the decision of what we are tracking will be decided by the sense? or some part of something?
-    // 
-    private Func<Vector3> currentTargetMethod;
-
-    // use for threat evaluation
-    public Transform CurrentTargetSourse {get;private set;}
-
-
     public override void Initialize()
     {
         base.Initialize();

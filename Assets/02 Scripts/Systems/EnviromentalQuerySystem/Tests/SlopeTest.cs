@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace EQS.Tests {
-    [CreateAssetMenu(menuName = "EQS/Tests/Slope", fileName = "EQS_Slope")]
+    [CreateAssetMenu(menuName = "EQS/Tests/Slope", fileName = "Test_Slope")]
     public class SlopeTest : EQSTestBase {
         #region Fields
 

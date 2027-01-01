@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 namespace EQS.Generators {
-    [CreateAssetMenu(menuName = "EQS/Generators/NavMesh Sample", fileName = "EQS_NavMesh")]
+    [CreateAssetMenu(menuName = "EQS/Generators/NavMesh Sample", fileName = "Gen_NavMesh")]
     public class NavMeshSampleGenerator : EQSGeneratorBase {
         #region Fields
 

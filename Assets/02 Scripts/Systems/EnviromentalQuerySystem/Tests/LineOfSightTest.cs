@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace EQS.Tests {
-    [CreateAssetMenu(menuName = "EQS/Tests/Line Of Sight", fileName = "EQS_LineOfSight")]
+    [CreateAssetMenu(menuName = "EQS/Tests/Line Of Sight", fileName = "Test_LineOfSight")]
     public class LineOfSightTest : EQSTestBase {
         #region Fields
 

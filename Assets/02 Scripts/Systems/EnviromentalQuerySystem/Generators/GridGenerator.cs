@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace EQS.Generators {
-    [CreateAssetMenu(menuName = "EQS/Generators/Grid", fileName = "EQS_Grid")]
+    [CreateAssetMenu(menuName = "EQS/Generators/Grid", fileName = "Gen_Grid")]
     public class GridGenerator : EQSGeneratorBase {
         #region Fields
 

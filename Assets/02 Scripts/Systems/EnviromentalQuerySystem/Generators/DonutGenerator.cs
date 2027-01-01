@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace EQS.Generators {
-    [CreateAssetMenu(menuName = "EQS/Generators/Donut", fileName = "EQS_Donut")]
+    [CreateAssetMenu(menuName = "EQS/Generators/Donut", fileName = "Gen_Donut")]
     public class DonutGenerator : EQSGeneratorBase {
         #region Fields
 

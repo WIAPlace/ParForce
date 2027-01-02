@@ -20,7 +20,9 @@ namespace EQS.Tests {
         {
            
             Vector3 origin = fromPointToTarget ? point.Position : context.QuerierPosition;
-            origin.y = context.Querier.position.y;
+
+            // should probably be altered to somehow be addadive based on the height of the Querier rather than just their y
+            origin.y = context.Querier.position.y; 
             Vector3 toTarget = context.TargetPosition - origin;
             float dist = toTarget.magnitude;
             if (dist < 0.001f) return 1f;

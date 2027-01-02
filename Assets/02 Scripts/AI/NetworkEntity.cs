@@ -36,6 +36,7 @@ public class NetworkEntity : NetworkBehaviour
     [Header("Editor Debugging")]
     public bool showSightlinesInEditor = true;
     public bool showThreatLabel = true;
+    public bool showShape=true;
     public float labelHeightOffset = 2.2f;
     public int labelFontSize = 12;
 
@@ -95,12 +96,13 @@ public class NetworkEntity : NetworkBehaviour
     {
         Vector3 eyePos = EyePosition;
         Gizmos.color = new Color(1f, 0.92f, 0.016f, 0.35f);
-
-        if (shape == DetectionShape.Sphere)
-            Gizmos.DrawWireSphere(eyePos, detectionRadius);
-        else if (shape == DetectionShape.Cone)
-            DrawVisionCone(eyePos);
-
+        
+        if(showShape){
+            if (shape == DetectionShape.Sphere)
+                Gizmos.DrawWireSphere(eyePos, detectionRadius);
+            else if (shape == DetectionShape.Cone)
+                DrawVisionCone(eyePos);
+        }
         if (!showSightlinesInEditor) return;
 
         // 1. Draw Live Sightlines (Edit & Play Mode)

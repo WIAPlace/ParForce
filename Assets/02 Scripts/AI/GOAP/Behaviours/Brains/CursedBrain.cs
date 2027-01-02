@@ -82,12 +82,12 @@ public class CursedBrain : NetworkBehaviour
             return;
         }
 
-        if(provider.CurrentPlan?.Goal is not EliminateThreatGoal)provider.RequestGoal<EliminateThreatGoal>(true);
+        if(provider.CurrentPlan?.Goal is not EliminateThreatGoal) provider.RequestGoal<EliminateThreatGoal>(true);
 
         if(provider.CurrentPlan?.Action is WaitInAmbushAction){
             // check if they are looking at us
             if(perceptionBehaviour.CurrentTargetSourse!=null)
-                perceptionBehaviour.IsHidden = perceptionTarget.observers.Contains(perceptionBehaviour.CurrentTargetSourse);
+                perceptionBehaviour.IsHidden = !perceptionTarget.observers.Contains(perceptionBehaviour.CurrentTargetSourse);
 
             bool isHiddenNow = this.perceptionBehaviour.IsHidden;
             if (isHiddenNow != this.wasHiddenLastFrame)

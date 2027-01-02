@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 namespace EQS {
@@ -13,7 +14,7 @@ namespace EQS {
         [SerializeField] [Tooltip("Optional. If set, context target is updated from this.")]
         Transform target;
 
-        public bool RunEveryFrame = true;
+        public bool RunEveryFrame = false;
 
         [SerializeField] [Tooltip("Draw best (green) and candidates (blue/red) when selected and playing.")]
         bool drawGizmos = true;
@@ -40,6 +41,7 @@ namespace EQS {
         }
 
         protected void Update() {
+            if(!drawGizmos) return; // only run update if we are drawing the gizmos
             if (RunEveryFrame && query != null) 
             {
                 if(query.Strategy==AgentStrategy.Interval && timer < query.WaitDuration)

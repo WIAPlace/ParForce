@@ -64,14 +64,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4015731538
+  GlobalObjectIdHash: 1531192815
   InScenePlacedSourceGlobalObjectIdHash: 3793777667
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -319,8 +319,9 @@ MonoBehaviour:
   coneAngle: 90
   eyeHeightOffset: 1.5
   memoryDuration: 3
-  showSightlinesInEditor: 1
+  showSightlinesInEditor: 0
   showThreatLabel: 1
+  showShape: 0
   labelHeightOffset: 1
   labelFontSize: 30
   CurrentTarget: {x: 0, y: 0, z: 0}
@@ -400,6 +401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.AI.Perception.AIPerceptionTarget
   ShowTopMostFoldoutHeaderGroup: 1
   aimPoint: {fileID: 9011661976060050429}
+  observers: []
 --- !u!114 &6939564517845686920
 MonoBehaviour:
   m_ObjectHideFlags: 0

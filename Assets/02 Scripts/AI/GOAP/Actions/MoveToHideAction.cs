@@ -40,7 +40,7 @@ public class MoveToHideAction : GoapActionBase<MoveToHideAction.Data>
         }
         //Debug.Log("Moving");
         // Keep moving toward CoverTarget
-        return ActionRunState.Continue;
+        return ActionRunState.ContinueOrResolve;
     }
 
     public override void End(IMonoAgent agent, Data data) { }
